@@ -1,0 +1,88 @@
+/* Router sederhana berbasis hash + inisialisasi aplikasi */
+(function () {
+  const view = document.getElementById("view");
+  const titleEl = document.getElementById("pageTitle");
+  const brandEl = document.getElementById("brand");
+  const backBtn = document.getElementById("backBtn");
+
+  const ROUTES = {
+    pohon:      { nav: "pohon",      title: "",            render: (v, p) => App.Tree.render(v, p) },
+    gerakan:    { nav: "pohon",      title: "Detail",      back: true, render: (v, p) => App.Detail.render(v, p) },
+    progres:    { nav: "progres",    title: "Progres",     render: v => App.Progress.render(v) },
+    timer:      { nav: "timer",      title: "Timer",       render: v => App.Timer.render(v) },
+    pengaturan: { nav: "pengaturan", title: "Pengaturan",  render: v => App.Settings.render(v) },
+    tes:        { nav: "",           title: "Tes Level Awal", back: true, render: v => App.Assessment.render(v) }
+  };
+
+  App.setTitle = t => { titleEl.textContent = t; };
+
+  let lastRoute = null;
+  function route() {
+    const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
+    let name = parts[0] || "pohon";
+    if (!ROUTES[name]) name = "pohon";
+    const r = ROUTES[name];
+
+    if (name !== "tes" && lastRoute === "tes") App.Assessment.reset();
+    const keepScroll = lastRoute === name && name === "gerakan" && App._rerendering;
+    lastRoute = name;
+
+    view.className = "";
+    titleEl.textContent = r.title;
+    brandEl.hidden = !!r.title;
+    backBtn.hidden = !r.back;
+    document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === r.nav));
+
+    const y = window.scrollY;
+    r.render(view, parts.slice(1));
+    window.scrollTo(0, keepScroll ? y : 0);
+    App.Timer.updateChip();
+  }
+
+  App.rerender = () => { App._rerendering = true; route(); App._rerendering = false; };
+
+  backBtn.onclick = () => {
+    if (App._navCount > 0) history.back();
+    else location.hash = "#/pohon";
+  };
+  document.getElementById("timerChip").onclick = () => { location.hash = "#/timer"; };
+
+  // Bottom sheet: tutup dengan ketuk latar / pegangan / tombol kembali Android
+  document.querySelectorAll("#sheet [data-close]").forEach(el => el.onclick = () => App.sheet.close());
+
+  App._navCount = 0;
+  window.addEventListener("hashchange", () => {
+    App._navCount++;
+    if (!document.getElementById("sheet").hidden) App.sheet.close();
+    route();
+  });
+
+  let lastW = window.innerWidth, rt;
+  window.addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      if (window.innerWidth !== lastW && lastRoute === "pohon") { lastW = window.innerWidth; App.rerender(); }
+    }, 150);
+  });
+
+  // Pertama kali dibuka → tawarkan tes level awal
+  if (!App.Store.state.assessmentDone && !location.hash.startsWith("#/tes")) {
+    location.replace("#/tes");
+  }
+  route();
+
+  // PWA: daftarkan service worker
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    const hadController = !!navigator.serviceWorker.controller;
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").then(reg => {
+        reg.addEventListener("updatefound", () => {
+          const nw = reg.installing;
+          nw && nw.addEventListener("statechange", () => {
+            if (nw.state === "activated" && hadController) App.toast("Aplikasi diperbarui ✨");
+          });
+        });
+      }).catch(() => {});
+    });
+  }
+})();
