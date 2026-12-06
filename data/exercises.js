@@ -49,7 +49,7 @@ window.EXERCISES = [
       "Dorong kembali dengan terkontrol"
     ],
     kesalahan: ["Pinggul menekuk ke belakang", "Siku terbuka lebar 90° ke samping"],
-    youtubeId: ""
+    youtubeId: "wIPJvBQs7RA"
   },
   {
     id: "incline-push-up", nama: "Incline Push Up", kategori: "push", level: 2, tipe: "reps",
@@ -63,7 +63,7 @@ window.EXERCISES = [
       "Dada menyentuh tepi bangku setiap repetisi"
     ],
     kesalahan: ["Kepala maju duluan", "Gerakan setengah, tidak turun penuh"],
-    youtubeId: ""
+    youtubeId: "XJtwYIaq-Yg"
   },
   {
     id: "knee-push-up", nama: "Knee Push Up", kategori: "push", level: 2, tipe: "reps",
@@ -77,7 +77,7 @@ window.EXERCISES = [
       "Buang napas saat mendorong"
     ],
     kesalahan: ["Pinggul terangkat tinggi", "Bahu naik ke arah telinga"],
-    youtubeId: ""
+    youtubeId: "bwWlK8f1-NM"
   },
   {
     id: "push-up", nama: "Push Up", kategori: "push", level: 3, tipe: "reps",
@@ -105,7 +105,7 @@ window.EXERCISES = [
       "Turun terkontrol 2 detik"
     ],
     kesalahan: ["Tangan terlalu lebar sampai bahu sakit", "Turun tidak penuh"],
-    youtubeId: ""
+    youtubeId: "EsIdzx1J0iA"
   },
   {
     id: "diamond-push-up", nama: "Diamond Push Up", kategori: "push", level: 4, tipe: "reps",
@@ -118,7 +118,7 @@ window.EXERCISES = [
       "Dada turun menyentuh punggung tangan"
     ],
     kesalahan: ["Siku melebar ke samping", "Pinggul naik untuk mempermudah"],
-    youtubeId: ""
+    youtubeId: "kGhDnFwMY3E"
   },
   {
     id: "decline-push-up", nama: "Decline Push Up", kategori: "push", level: 5, tipe: "reps",
@@ -131,7 +131,7 @@ window.EXERCISES = [
       "Kepala sedikit di depan tangan saat turun"
     ],
     kesalahan: ["Pinggang turun karena core lemah", "Leher ditekuk ke bawah"],
-    youtubeId: ""
+    youtubeId: "J2m7ndoF4Ww"
   },
   {
     id: "archer-push-up", nama: "Archer Push Up", kategori: "push", level: 6, tipe: "reps",
@@ -145,7 +145,7 @@ window.EXERCISES = [
       "Bergantian kiri dan kanan"
     ],
     kesalahan: ["Lengan yang lurus ikut menekuk", "Badan berputar"],
-    youtubeId: ""
+    youtubeId: "25t7UBYCMbE"
   },
   {
     id: "pseudo-planche-push-up", nama: "Pseudo Planche Push Up", kategori: "push", level: 7, tipe: "reps",
@@ -159,7 +159,7 @@ window.EXERCISES = [
       "Badan tetap lurus seperti hollow"
     ],
     kesalahan: ["Condong hilang saat naik", "Siku melebar", "Pergelangan tidak dipanaskan dulu"],
-    youtubeId: ""
+    youtubeId: "lpZUsYQVwuE"
   },
   {
     id: "one-arm-push-up-incline", nama: "One Arm Push Up (Incline)", kategori: "push", level: 8, tipe: "reps",
@@ -173,7 +173,7 @@ window.EXERCISES = [
       "Turun terkontrol sampai dada menyentuh bangku"
     ],
     kesalahan: ["Badan berputar ke samping", "Kaki terlalu rapat"],
-    youtubeId: ""
+    youtubeId: "xp1tgjT_3k0"
   },
   {
     id: "one-arm-push-up", nama: "One Arm Push Up", kategori: "push", level: 9, tipe: "reps",
@@ -187,7 +187,7 @@ window.EXERCISES = [
       "Dorong eksplosif tapi terkontrol"
     ],
     kesalahan: ["Pinggul naik dan badan berputar", "Turun setengah"],
-    youtubeId: ""
+    youtubeId: "xp1tgjT_3k0"
   },
 
   /* ======================= PULL ======================= */
@@ -202,7 +202,7 @@ window.EXERCISES = [
       "Bernapas normal"
     ],
     kesalahan: ["Melepas tiba-tiba, bukan turun dengan kaki", "Badan berayun"],
-    youtubeId: ""
+    youtubeId: "Qy3dd98NpWA"
   },
   {
     id: "scapula-pull", nama: "Scapula Pull", kategori: "pull", level: 2, tipe: "reps",
@@ -230,7 +230,7 @@ window.EXERCISES = [
       "Turun perlahan sampai lengan lurus"
     ],
     kesalahan: ["Pinggul jatuh", "Dagu dijulurkan ke palang"],
-    youtubeId: ""
+    youtubeId: "UaTnPqbK9ZA"
   },
   {
     id: "negative-pull-up", nama: "Negative Pull Up", kategori: "pull", level: 3, tipe: "reps",
@@ -243,7 +243,7 @@ window.EXERCISES = [
       "Tetap kontrol sampai lengan lurus penuh"
     ],
     kesalahan: ["Jatuh cepat di setengah bawah", "Tidak sampai lurus penuh"],
-    youtubeId: ""
+    youtubeId: "jBSMDqs7OzM"
   },
   {
     id: "pull-up", nama: "Pull Up", kategori: "pull", level: 4, tipe: "reps",
@@ -257,7 +257,7 @@ window.EXERCISES = [
       "Dagu melewati palang, lalu turun sampai lurus"
     ],
     kesalahan: ["Menendang kaki (kipping) tanpa sengaja", "Setengah repetisi", "Bahu naik ke telinga"],
-    youtubeId: ""
+    youtubeId: "eGo4IYlbE5g"
   },
   {
     id: "chin-up", nama: "Chin Up", kategori: "pull", level: 4, tipe: "reps",
@@ -270,7 +270,7 @@ window.EXERCISES = [
       "Turun terkontrol sampai lengan lurus"
     ],
     kesalahan: ["Pergelangan ditekuk", "Mengayun badan"],
-    youtubeId: ""
+    youtubeId: "UfhT0OSUU0w"
   },
   {
     id: "wide-pull-up", nama: "Wide Pull Up", kategori: "pull", level: 5, tipe: "reps",
@@ -283,7 +283,7 @@ window.EXERCISES = [
       "Siku mengarah ke bawah dan samping"
     ],
     kesalahan: ["Genggaman terlalu lebar sehingga jangkauan pendek", "Leher dijulurkan"],
-    youtubeId: ""
+    youtubeId: "P8s_LRBp9lo"
   },
   {
     id: "l-sit-pull-up", nama: "L-Sit Pull Up", kategori: "pull", level: 6, tipe: "reps",
@@ -296,7 +296,7 @@ window.EXERCISES = [
       "Tarik tanpa mengayun"
     ],
     kesalahan: ["Kaki turun saat menarik", "Lutut menekuk"],
-    youtubeId: ""
+    youtubeId: "sbIxXuOI8D4"
   },
   {
     id: "typewriter-pull-up", nama: "Typewriter Pull Up", kategori: "pull", level: 7, tipe: "reps",
@@ -310,7 +310,7 @@ window.EXERCISES = [
       "Turun terkontrol"
     ],
     kesalahan: ["Badan turun saat bergeser", "Mengayun kaki"],
-    youtubeId: ""
+    youtubeId: "qKbCUP_vU5Y"
   },
   {
     id: "archer-pull-up", nama: "Archer Pull Up", kategori: "pull", level: 7, tipe: "reps",
@@ -324,7 +324,7 @@ window.EXERCISES = [
       "Turun terkontrol"
     ],
     kesalahan: ["Lengan bantu menekuk terlalu banyak", "Gerakan tidak penuh"],
-    youtubeId: ""
+    youtubeId: "ziQjz1-DmX8"
   },
   {
     id: "one-arm-negative", nama: "One Arm Negative", kategori: "pull", level: 8, tipe: "reps",
@@ -338,7 +338,7 @@ window.EXERCISES = [
       "Kaki rapat dan badan tidak berputar"
     ],
     kesalahan: ["Jatuh di bagian bawah", "Badan berputar"],
-    youtubeId: ""
+    youtubeId: "HZ67gjyQt0E"
   },
   {
     id: "one-arm-pull-up-assisted", nama: "One Arm Pull Up (Dibantu)", kategori: "pull", level: 9, tipe: "reps",
@@ -351,7 +351,7 @@ window.EXERCISES = [
       "Bantuan sesedikit mungkin"
     ],
     kesalahan: ["Terlalu bergantung pada tangan bantu", "Mengayun"],
-    youtubeId: ""
+    youtubeId: "HZ67gjyQt0E"
   },
   {
     id: "one-arm-pull-up", nama: "One Arm Pull Up", kategori: "pull", level: 10, tipe: "reps",
@@ -365,7 +365,7 @@ window.EXERCISES = [
       "Dagu melewati palang"
     ],
     kesalahan: ["Kipping berlebihan", "Bahu tidak diaktifkan di bawah"],
-    youtubeId: ""
+    youtubeId: "HZ67gjyQt0E"
   },
 
   /* ======================= DIP ======================= */
@@ -381,7 +381,7 @@ window.EXERCISES = [
       "Bahu tetap turun, jauh dari telinga"
     ],
     kesalahan: ["Turun terlalu dalam sampai bahu sakit", "Siku melebar ke samping"],
-    youtubeId: ""
+    youtubeId: "E7WwqwD7NWE"
   },
   {
     id: "negative-dip", nama: "Negative Dip", kategori: "dip", level: 3, tipe: "reps",
@@ -394,7 +394,7 @@ window.EXERCISES = [
       "Turun selama 5 detik sampai bahu sejajar siku"
     ],
     kesalahan: ["Jatuh cepat di bawah", "Bahu naik ke telinga"],
-    youtubeId: ""
+    youtubeId: "y9yrMvmS-yU"
   },
   {
     id: "parallel-bar-dip", nama: "Parallel Bar Dip", kategori: "dip", level: 4, tipe: "reps",
@@ -408,7 +408,7 @@ window.EXERCISES = [
       "Kaki rapat atau ditekuk ke belakang"
     ],
     kesalahan: ["Turun terlalu dangkal", "Bahu membungkuk ke depan"],
-    youtubeId: ""
+    youtubeId: "2z8JmcrW-As"
   },
   {
     id: "ring-support-hold", nama: "Ring Support Hold", kategori: "dip", level: 5, tipe: "tahan",
@@ -421,7 +421,7 @@ window.EXERCISES = [
       "Bahu ditekan ke bawah, badan hollow"
     ],
     kesalahan: ["Ring bergoyang lebar", "Siku menekuk"],
-    youtubeId: ""
+    youtubeId: "kONbxg4kzkE"
   },
   {
     id: "ring-dip", nama: "Ring Dip", kategori: "dip", level: 6, tipe: "reps",
@@ -435,7 +435,7 @@ window.EXERCISES = [
       "Kunci lengan dan turn out di atas"
     ],
     kesalahan: ["Ring melebar menjauhi badan", "Repetisi dangkal"],
-    youtubeId: ""
+    youtubeId: "85vj2qzhEYc"
   },
 
   /* ======================= CORE ======================= */
@@ -451,7 +451,7 @@ window.EXERCISES = [
       "Bernapas teratur"
     ],
     kesalahan: ["Pinggul terlalu tinggi atau jatuh", "Menahan napas"],
-    youtubeId: ""
+    youtubeId: "kL_NJAkCQBg"
   },
   {
     id: "side-plank", nama: "Side Plank", kategori: "core", level: 2, tipe: "tahan",
@@ -464,7 +464,7 @@ window.EXERCISES = [
       "Kaki ditumpuk atau satu di depan"
     ],
     kesalahan: ["Pinggul turun", "Badan condong ke depan"],
-    youtubeId: ""
+    youtubeId: "NXr4Fw8q60o"
   },
   {
     id: "hollow-body-hold", nama: "Hollow Body Hold", kategori: "core", level: 3, tipe: "tahan",
@@ -478,7 +478,7 @@ window.EXERCISES = [
       "Mulai dengan lutut ditekuk kalau terlalu berat"
     ],
     kesalahan: ["Punggung bawah terangkat", "Leher tegang menekuk"],
-    youtubeId: ""
+    youtubeId: "BQCdzRPE9Ao"
   },
   {
     id: "hanging-knee-raise", nama: "Hanging Knee Raise", kategori: "core", level: 3, tipe: "reps",
@@ -491,7 +491,7 @@ window.EXERCISES = [
       "Turun perlahan tanpa berayun"
     ],
     kesalahan: ["Mengayun badan", "Lutut hanya sampai pinggang"],
-    youtubeId: ""
+    youtubeId: "dPwg1E_ygjc"
   },
   {
     id: "tuck-l-sit", nama: "Tuck L-Sit", kategori: "core", level: 4, tipe: "tahan",
@@ -504,7 +504,7 @@ window.EXERCISES = [
       "Lutut ke dada, kaki terangkat"
     ],
     kesalahan: ["Siku menekuk", "Bahu naik ke telinga"],
-    youtubeId: ""
+    youtubeId: "fEQg1Tr6LN4"
   },
   {
     id: "l-sit", nama: "L-Sit", kategori: "core", level: 5, tipe: "tahan",
@@ -518,7 +518,7 @@ window.EXERCISES = [
       "Latih dengan satu kaki lurus dulu kalau perlu"
     ],
     kesalahan: ["Lutut menekuk", "Kaki turun di bawah sejajar"],
-    youtubeId: ""
+    youtubeId: "cu0fHp8HCDo"
   },
   {
     id: "hanging-leg-raise", nama: "Hanging Leg Raise", kategori: "core", level: 5, tipe: "reps",
@@ -546,7 +546,7 @@ window.EXERCISES = [
       "Turun terkontrol"
     ],
     kesalahan: ["Kipping besar", "Lutut menekuk banyak"],
-    youtubeId: ""
+    youtubeId: "v6dgseykbLI"
   },
   {
     id: "v-sit", nama: "V-Sit", kategori: "core", level: 8, tipe: "tahan",
@@ -576,7 +576,7 @@ window.EXERCISES = [
       "Paha minimal sejajar lantai, tumit tetap menempel"
     ],
     kesalahan: ["Lutut masuk ke dalam", "Tumit terangkat", "Punggung membungkuk"],
-    youtubeId: ""
+    youtubeId: "gsNoPYwWXeM"
   },
   {
     id: "reverse-lunge", nama: "Reverse Lunge", kategori: "kaki", level: 2, tipe: "reps",
@@ -590,7 +590,7 @@ window.EXERCISES = [
       "Dorong dengan tumit kaki depan"
     ],
     kesalahan: ["Lutut depan masuk ke dalam", "Badan condong jauh ke depan"],
-    youtubeId: ""
+    youtubeId: "Ry-wqegeKlE"
   },
   {
     id: "bulgarian-split-squat", nama: "Bulgarian Split Squat", kategori: "kaki", level: 3, tipe: "reps",
@@ -604,7 +604,7 @@ window.EXERCISES = [
       "Lutut depan searah jari kaki"
     ],
     kesalahan: ["Kaki depan terlalu dekat bangku", "Tumit depan terangkat"],
-    youtubeId: ""
+    youtubeId: "hiLF_pF3EJM"
   },
   {
     id: "box-pistol", nama: "Box Pistol", kategori: "kaki", level: 4, tipe: "reps",
@@ -618,7 +618,7 @@ window.EXERCISES = [
       "Berdiri tanpa ayunan"
     ],
     kesalahan: ["Menjatuhkan badan ke kursi", "Lutut masuk ke dalam"],
-    youtubeId: ""
+    youtubeId: "vo4wzSG3QT0"
   },
   {
     id: "shrimp-squat-assisted", nama: "Shrimp Squat (Bantuan)", kategori: "kaki", level: 5, tipe: "reps",
@@ -632,7 +632,7 @@ window.EXERCISES = [
       "Badan condong sedikit ke depan"
     ],
     kesalahan: ["Terlalu banyak menarik dengan tangan", "Tumit depan terangkat"],
-    youtubeId: ""
+    youtubeId: "rTzhpKLvJko"
   },
   {
     id: "shrimp-squat", nama: "Shrimp Squat", kategori: "kaki", level: 6, tipe: "reps",
@@ -646,7 +646,7 @@ window.EXERCISES = [
       "Naik tanpa melompat"
     ],
     kesalahan: ["Lutut menghantam lantai", "Kehilangan keseimbangan karena terburu-buru"],
-    youtubeId: ""
+    youtubeId: "rTzhpKLvJko"
   },
   {
     id: "pistol-squat", nama: "Pistol Squat", kategori: "kaki", level: 6, tipe: "reps",
@@ -660,7 +660,7 @@ window.EXERCISES = [
       "Naik dengan terkontrol"
     ],
     kesalahan: ["Tumit terangkat (kurang mobilitas pergelangan kaki)", "Memantul di bawah"],
-    youtubeId: ""
+    youtubeId: "FU6zxas1NXM"
   },
 
   /* ======================= HANDSTAND ======================= */
@@ -675,7 +675,7 @@ window.EXERCISES = [
       "Dorong lantai menjauh, telinga di antara lengan"
     ],
     kesalahan: ["Punggung membungkuk", "Bahu tidak didorong"],
-    youtubeId: ""
+    youtubeId: "lIZ_C4VJnmc"
   },
   {
     id: "pike-push-up", nama: "Pike Push Up", kategori: "handstand", level: 5, tipe: "reps",
@@ -689,7 +689,7 @@ window.EXERCISES = [
       "Dorong sampai lengan lurus"
     ],
     kesalahan: ["Kepala turun tepat di antara tangan", "Pinggul turun"],
-    youtubeId: ""
+    youtubeId: "lIZ_C4VJnmc"
   },
   {
     id: "wall-walk", nama: "Wall Walk", kategori: "handstand", level: 4, tipe: "reps",
@@ -703,7 +703,7 @@ window.EXERCISES = [
       "Turun dengan jalan yang sama"
     ],
     kesalahan: ["Punggung melengkung", "Turun dengan menjatuhkan diri"],
-    youtubeId: ""
+    youtubeId: "NK_OcHEm8yM"
   },
   {
     id: "chest-to-wall-handstand", nama: "Chest-to-Wall Handstand", kategori: "handstand", level: 5, tipe: "tahan",
@@ -717,7 +717,7 @@ window.EXERCISES = [
       "Lihat lantai di antara tangan"
     ],
     kesalahan: ["Punggung melengkung (banana)", "Bahu tidak terbuka penuh"],
-    youtubeId: ""
+    youtubeId: "hLYXOP-rFk8"
   },
   {
     id: "back-to-wall-handstand", nama: "Back-to-Wall Handstand", kategori: "handstand", level: 5, tipe: "tahan",
@@ -731,7 +731,7 @@ window.EXERCISES = [
       "Koreksi dengan jari tangan"
     ],
     kesalahan: ["Tendangan terlalu keras", "Siku menekuk"],
-    youtubeId: ""
+    youtubeId: "hLYXOP-rFk8"
   },
   {
     id: "freestanding-handstand", nama: "Freestanding Handstand", kategori: "handstand", level: 7, tipe: "tahan",
@@ -745,7 +745,7 @@ window.EXERCISES = [
       "Pelajari cara jatuh aman: putar badan (cartwheel)"
     ],
     kesalahan: ["Takut jatuh sehingga tidak berani naik penuh", "Badan melengkung"],
-    youtubeId: ""
+    youtubeId: "KNC5lkoE2Fs"
   },
   {
     id: "wall-handstand-push-up", nama: "Wall Handstand Push Up", kategori: "handstand", level: 8, tipe: "reps",
@@ -759,7 +759,7 @@ window.EXERCISES = [
       "Dorong kembali sampai lengan lurus"
     ],
     kesalahan: ["Kepala dijatuhkan keras ke lantai", "Siku melebar ke samping"],
-    youtubeId: ""
+    youtubeId: "gdhmNaZ7nAk"
   },
 
   /* ======================= MUSCLE UP ======================= */
@@ -775,7 +775,7 @@ window.EXERCISES = [
       "Turun terkontrol"
     ],
     kesalahan: ["Pelan di tengah gerakan", "Ayunan kaki tidak terkontrol"],
-    youtubeId: ""
+    youtubeId: "s85LNjqQknM"
   },
   {
     id: "chest-to-bar-pull-up", nama: "Chest-to-Bar Pull Up", kategori: "muscleup", level: 6, tipe: "reps",
@@ -788,7 +788,7 @@ window.EXERCISES = [
       "Dada bawah menyentuh palang"
     ],
     kesalahan: ["Berhenti di dagu", "Siku membuka lebar"],
-    youtubeId: ""
+    youtubeId: "zLDKemkGuzg"
   },
   {
     id: "straight-bar-dip", nama: "Straight Bar Dip", kategori: "muscleup", level: 5, tipe: "reps",
@@ -802,7 +802,7 @@ window.EXERCISES = [
       "Dorong sampai lurus"
     ],
     kesalahan: ["Badan terlalu tegak sehingga jatuh ke belakang", "Repetisi dangkal"],
-    youtubeId: ""
+    youtubeId: "ljC-qdlYktM"
   },
   {
     id: "negative-muscle-up", nama: "Negative Muscle Up", kategori: "muscleup", level: 7, tipe: "reps",
@@ -816,7 +816,7 @@ window.EXERCISES = [
       "Lanjutkan sampai dead hang"
     ],
     kesalahan: ["Jatuh di transisi", "Genggaman tidak false grip (kalau dipakai)"],
-    youtubeId: ""
+    youtubeId: "p7q0UhxPdLY"
   },
   {
     id: "muscle-up", nama: "Muscle Up", kategori: "muscleup", level: 8, tipe: "reps",
@@ -830,7 +830,7 @@ window.EXERCISES = [
       "Dorong keluar seperti straight bar dip"
     ],
     kesalahan: ["Satu tangan naik duluan (chicken wing)", "Tarikan kurang tinggi"],
-    youtubeId: ""
+    youtubeId: "p7q0UhxPdLY"
   },
 
   /* ======================= FRONT LEVER ======================= */
@@ -846,7 +846,7 @@ window.EXERCISES = [
       "Bahu turun dan sedikit ke depan"
     ],
     kesalahan: ["Siku menekuk", "Pinggul lebih rendah dari bahu"],
-    youtubeId: ""
+    youtubeId: "lkGhntOoLNk"
   },
   {
     id: "advanced-tuck-front-lever", nama: "Advanced Tuck Front Lever", kategori: "frontlever", level: 6, tipe: "tahan",
@@ -859,7 +859,7 @@ window.EXERCISES = [
       "Lengan lurus terkunci"
     ],
     kesalahan: ["Punggung membulat", "Pinggul turun"],
-    youtubeId: ""
+    youtubeId: "D-dOt8Ey5Ig"
   },
   {
     id: "one-leg-front-lever", nama: "One Leg Front Lever", kategori: "frontlever", level: 7, tipe: "tahan",
@@ -872,7 +872,7 @@ window.EXERCISES = [
       "Pinggul tetap rata"
     ],
     kesalahan: ["Pinggul berputar", "Kaki lurus turun"],
-    youtubeId: ""
+    youtubeId: "R8WPTBPznTA"
   },
   {
     id: "straddle-front-lever", nama: "Straddle Front Lever", kategori: "frontlever", level: 8, tipe: "tahan",
@@ -885,7 +885,7 @@ window.EXERCISES = [
       "Kencangkan bokong dan perut"
     ],
     kesalahan: ["Pinggang melengkung ke bawah", "Lutut menekuk"],
-    youtubeId: ""
+    youtubeId: "5g8-sj-8snc"
   },
   {
     id: "front-lever", nama: "Front Lever", kategori: "frontlever", level: 9, tipe: "tahan",
@@ -899,7 +899,7 @@ window.EXERCISES = [
       "Bahu sejajar pinggul"
     ],
     kesalahan: ["Pinggul jatuh", "Siku menekuk"],
-    youtubeId: ""
+    youtubeId: "5g8-sj-8snc"
   },
 
   /* ======================= BACK LEVER ======================= */
@@ -915,7 +915,7 @@ window.EXERCISES = [
       "Gerak pelan dan terkontrol"
     ],
     kesalahan: ["Turun terlalu cepat", "Memaksa bahu yang sakit"],
-    youtubeId: ""
+    youtubeId: "QHnpUcVwZOk"
   },
   {
     id: "german-hang", nama: "German Hang", kategori: "backlever", level: 4, tipe: "tahan",
@@ -928,7 +928,7 @@ window.EXERCISES = [
       "Kaki boleh menyentuh lantai saat awal"
     ],
     kesalahan: ["Bahu sepenuhnya lemas", "Masuk terlalu dalam di awal"],
-    youtubeId: ""
+    youtubeId: "v65qjfCG6es"
   },
   {
     id: "tuck-back-lever", nama: "Tuck Back Lever", kategori: "backlever", level: 5, tipe: "tahan",
@@ -941,7 +941,7 @@ window.EXERCISES = [
       "Lengan lurus, tekan palang"
     ],
     kesalahan: ["Siku menekuk", "Kepala terlalu menunduk"],
-    youtubeId: ""
+    youtubeId: "FZZqbeZti84"
   },
   {
     id: "advanced-tuck-back-lever", nama: "Advanced Tuck Back Lever", kategori: "backlever", level: 6, tipe: "tahan",
@@ -954,7 +954,7 @@ window.EXERCISES = [
       "Pinggul sejajar bahu"
     ],
     kesalahan: ["Pinggul terlalu tinggi", "Punggung membulat"],
-    youtubeId: ""
+    youtubeId: "FZZqbeZti84"
   },
   {
     id: "straddle-back-lever", nama: "Straddle Back Lever", kategori: "backlever", level: 7, tipe: "tahan",
@@ -967,7 +967,7 @@ window.EXERCISES = [
       "Bokong dikencangkan"
     ],
     kesalahan: ["Pinggang melengkung", "Kaki menekuk"],
-    youtubeId: ""
+    youtubeId: "FZZqbeZti84"
   },
   {
     id: "back-lever", nama: "Back Lever", kategori: "backlever", level: 8, tipe: "tahan",
@@ -981,7 +981,7 @@ window.EXERCISES = [
       "Kepala netral"
     ],
     kesalahan: ["Pinggul menekuk (pike)", "Pinggang melengkung"],
-    youtubeId: ""
+    youtubeId: "FZZqbeZti84"
   },
 
   /* ======================= PLANCHE ======================= */
@@ -997,7 +997,7 @@ window.EXERCISES = [
       "Badan hollow, bahu didorong (protraksi)"
     ],
     kesalahan: ["Siku menekuk", "Pinggang melengkung"],
-    youtubeId: ""
+    youtubeId: "oyCCOwhaiZI"
   },
   {
     id: "frog-stand", nama: "Frog Stand", kategori: "planche", level: 4, tipe: "tahan",
@@ -1011,7 +1011,7 @@ window.EXERCISES = [
       "Pandangan sedikit ke depan"
     ],
     kesalahan: ["Takut condong", "Jari tidak menekan untuk keseimbangan"],
-    youtubeId: ""
+    youtubeId: "m6Dsxcuv4Xs"
   },
   {
     id: "tuck-planche", nama: "Tuck Planche", kategori: "planche", level: 6, tipe: "tahan",
@@ -1025,7 +1025,7 @@ window.EXERCISES = [
       "Pinggul setinggi bahu"
     ],
     kesalahan: ["Siku menekuk", "Pinggul terlalu rendah"],
-    youtubeId: ""
+    youtubeId: "M5il8Jpltt8"
   },
   {
     id: "advanced-tuck-planche", nama: "Advanced Tuck Planche", kategori: "planche", level: 7, tipe: "tahan",
@@ -1039,7 +1039,7 @@ window.EXERCISES = [
       "Lengan tetap lurus"
     ],
     kesalahan: ["Punggung membulat kembali", "Condong kurang"],
-    youtubeId: ""
+    youtubeId: "52kD1wrjYy8"
   },
   {
     id: "straddle-planche", nama: "Straddle Planche", kategori: "planche", level: 9, tipe: "tahan",
@@ -1053,7 +1053,7 @@ window.EXERCISES = [
       "Kencangkan bokong"
     ],
     kesalahan: ["Pinggang melengkung", "Siku menekuk"],
-    youtubeId: ""
+    youtubeId: "81nA7xl7BaY"
   },
 
   /* ======================= HUMAN FLAG ======================= */
@@ -1069,7 +1069,7 @@ window.EXERCISES = [
       "Lengan bawah lurus terkunci"
     ],
     kesalahan: ["Lengan bawah menekuk", "Badan menempel tiang"],
-    youtubeId: ""
+    youtubeId: "TF9XhvYh_m8"
   },
   {
     id: "tuck-flag", nama: "Tuck Flag", kategori: "flag", level: 6, tipe: "tahan",
@@ -1083,7 +1083,7 @@ window.EXERCISES = [
       "Bahu atas aktif menarik"
     ],
     kesalahan: ["Lengan bawah menekuk", "Badan berputar ke depan"],
-    youtubeId: ""
+    youtubeId: "TF9XhvYh_m8"
   },
   {
     id: "straddle-flag", nama: "Straddle Flag", kategori: "flag", level: 8, tipe: "tahan",
@@ -1096,7 +1096,7 @@ window.EXERCISES = [
       "Otot samping (obliques) dikencangkan"
     ],
     kesalahan: ["Pinggul jatuh", "Badan menghadap lantai"],
-    youtubeId: ""
+    youtubeId: "TF9XhvYh_m8"
   },
   {
     id: "human-flag", nama: "Human Flag", kategori: "flag", level: 9, tipe: "tahan",
@@ -1110,6 +1110,6 @@ window.EXERCISES = [
       "Seluruh badan kencang"
     ],
     kesalahan: ["Pinggul turun", "Kaki terbuka tanpa sengaja"],
-    youtubeId: ""
+    youtubeId: "TF9XhvYh_m8"
   }
 ];
