@@ -92,7 +92,7 @@ window.EXERCISES = [
       "Di atas, dorong lantai sedikit lagi (protraksi bahu)"
     ],
     kesalahan: ["Pinggang melengkung ke bawah (banana back)", "Kepala menunduk mencari lantai", "Siku mengembang 90°"],
-    youtubeId: ""
+    youtubeId: "IODxDxX7oi4"
   },
   {
     id: "wide-push-up", nama: "Wide Push Up", kategori: "push", level: 3, tipe: "reps",
@@ -1110,6 +1110,6 @@ window.EXERCISES = [
       "Seluruh badan kencang"
     ],
     kesalahan: ["Pinggul turun", "Kaki terbuka tanpa sengaja"],
-    youtubeId: "IODxDxX7oi4"
+    youtubeId: ""
   }
 ];
