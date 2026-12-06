@@ -1110,6 +1110,6 @@ window.EXERCISES = [
       "Seluruh badan kencang"
     ],
     kesalahan: ["Pinggul turun", "Kaki terbuka tanpa sengaja"],
-    youtubeId: ""
+    youtubeId: "IODxDxX7oi4"
   }
 ];
