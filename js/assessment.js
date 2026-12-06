@@ -71,7 +71,8 @@
     view.innerHTML = `
       <div class="q-progress"><i style="width:${(step / QUESTIONS.length) * 100}%"></i></div>
       ${step === 0 ? `<div class="card" style="margin-top:16px"><b>👋 Selamat datang di Antigravitas.id!</b>
-        <p class="muted small" style="margin:4px 0 0">Jawab ${QUESTIONS.length} pertanyaan singkat supaya gerakan yang sudah kamu kuasai langsung terbuka. Kurang dari 1 menit.</p></div>` : ""}
+        <p class="muted small" style="margin:4px 0 0">Jawab ${QUESTIONS.length} pertanyaan singkat supaya gerakan yang sudah kamu kuasai langsung terbuka. Kurang dari 1 menit.</p>
+        ${App.Cloud.canLogin() ? `<button class="btn" data-login style="margin-top:12px">Sudah punya akun? Masuk dengan Google</button>` : ""}</div>` : ""}
       <p class="small muted" style="margin:12px 0 0">Pertanyaan ${step + 1} dari ${QUESTIONS.length}</p>
       <h2 class="q-title">${App.esc(Q.q)}</h2>
       <div class="options">
@@ -85,6 +86,8 @@
       picks[step] = Q.options[Number(b.dataset.i)].master;
       step++; render(view); window.scrollTo(0, 0);
     });
+    const lg = view.querySelector("[data-login]");
+    if (lg) lg.onclick = () => App.Cloud.signIn();
     const back = view.querySelector("[data-back]");
     if (back) back.onclick = () => { step--; render(view); };
     view.querySelector("[data-skip]").onclick = () => {

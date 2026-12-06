@@ -371,3 +371,12 @@ textarea.input { min-height: 84px; resize: vertical; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (min-width: 600px) { .action-bar { padding-left: 0; padding-right: 0; } }
+
+/* ---------- Akun ---------- */
+.g-btn { background: #fff; color: #1f1f1f; border-color: #fff; }
+.acct { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; background: var(--surface-2); }
+.avatar.ph { display: grid; place-items: center; font-weight: 800; font-size: 20px; background: var(--accent); color: #111; }
+.acct-info { min-width: 0; }
+.acct-mail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+code { background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-size: .92em; }

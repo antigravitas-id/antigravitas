@@ -69,7 +69,7 @@
     const st = S().state;
     let cat = params[0] || st.lastCategory || "push";
     if (!window.CATEGORIES.some(c => c.id === cat)) cat = "push";
-    if (st.lastCategory !== cat) { st.lastCategory = cat; S().save(); }
+    if (st.lastCategory !== cat) { st.lastCategory = cat; S().save(true); }
 
     const total = window.EXERCISES.length;
     const done = Object.keys(st.mastered).filter(id => S().byId[id]).length;
@@ -94,7 +94,7 @@
         </svg>
         <div>
           <h2>${done} dari ${total} gerakan</h2>
-          <p>sudah kamu kuasai. Ketuk node untuk melihat tutorial.</p>
+          <p>${App.Cloud.user ? "Halo, " + App.esc(App.Cloud.displayName()) + "! " : ""}sudah kamu kuasai. Ketuk node untuk melihat tutorial.</p>
         </div>
       </div>
       <div class="cat-tabs" id="catTabs">${tabs}</div>

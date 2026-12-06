@@ -19,6 +19,7 @@ css/style.css       tampilan
 js/                 logika aplikasi (pohon, detail, catatan, timer, progres, tes, pengaturan)
 data/exercises.js   ← SEMUA DATA GERAKAN ADA DI SINI
 icons/              ikon aplikasi
+firestore.rules     aturan keamanan database (ditempel di Firebase)
 ```
 
 ---
@@ -118,6 +119,44 @@ Kalau domain `antigravitas.id` sudah kamu beli:
    `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
    Buat juga record `CNAME` untuk `www` yang mengarah ke `USERNAME.github.io`.
 3. Setelah DNS aktif, centang **Enforce HTTPS**.
+
+---
+
+## Login Google & simpan data online (Firebase)
+
+Fitur akun memakai **Firebase** (gratis, paket Spark, tanpa kartu kredit untuk pemakaian kecil).
+Selama `data/firebase-config.js` masih `null`, aplikasi tetap jalan normal dan datanya hanya di HP.
+
+Cara mengaktifkan:
+
+1. Buka **https://console.firebase.google.com** → **Add project** → beri nama (misalnya `antigravitas`) → matikan Google Analytics → **Create project**.
+2. **Build → Authentication → Get started → Sign-in method → Google → Enable**, isi email dukungan, lalu **Save**.
+3. **Authentication → Settings → Authorized domains → Add domain**, isi domain situsmu, misalnya `USERNAME.github.io`
+   (tanpa `https://` dan tanpa nama repo). Kalau nanti pindah domain, tambahkan domain barunya di sini juga.
+4. **Build → Firestore Database → Create database** → pilih lokasi (misalnya `asia-southeast2` Jakarta) → mode **production**.
+5. Di tab **Rules** Firestore, hapus isinya, tempel isi file `firestore.rules` dari repo ini, lalu **Publish**.
+   Aturan ini membuat setiap pengguna hanya bisa membaca dan menulis datanya sendiri.
+6. **Project settings (ikon roda gigi) → Your apps → ikon web `</>`** → daftarkan aplikasi → salin objek `firebaseConfig`.
+7. Tempel ke `data/firebase-config.js`:
+
+```js
+window.FIREBASE_CONFIG = {
+  apiKey: "AIza...",
+  authDomain: "nama-project.firebaseapp.com",
+  projectId: "nama-project",
+  appId: "1:123456:web:abcdef"
+};
+```
+
+8. Commit. Setelah 1–2 menit, buka **Atur → Akun → Masuk dengan Google**.
+
+Catatan:
+- `apiKey` Firebase **bukan rahasia**; yang melindungi data adalah aturan Firestore dan daftar domain yang diizinkan.
+- Yang tersimpan di akun: gerakan dikuasai, catatan latihan, pengaturan, dan username. Data tidak dibagikan ke pengguna lain.
+- Saat **Keluar**, data di HP dibersihkan (supaya tidak terbawa ke akun lain di HP yang sama), dan akan kembali saat masuk lagi.
+- Kalau sedang offline, aplikasi tetap bisa dipakai dan data dikirim otomatis saat online lagi. Login sendiri butuh internet.
+- Kalau dua HP mengubah status "dikuasai" bersamaan, versi yang paling baru menang. Catatan latihan selalu digabung.
+- Username hanya nama tampilan, tidak harus unik.
 
 ---
 

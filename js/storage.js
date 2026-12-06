@@ -7,22 +7,35 @@
     logs: {},              // { idGerakan: [ {id, date, sets, value, note} ] }
     settings: { restSec: 90, sound: true, vibrate: true },
     assessmentDone: false,
-    lastCategory: "push"
+    lastCategory: "push",
+    profile: { username: "" },
+    deletedLogs: [],       // id catatan yang dihapus (agar tidak "hidup lagi" saat sinkron)
+    meta: { updatedAt: 0, uid: null }
   });
+  function normalize(o) {
+    const s = Object.assign(DEFAULT(), o || {});
+    s.settings = Object.assign(DEFAULT().settings, s.settings || {});
+    s.profile = Object.assign({ username: "" }, s.profile || {});
+    s.meta = Object.assign({ updatedAt: 0, uid: null }, s.meta || {});
+    if (!Array.isArray(s.deletedLogs)) s.deletedLogs = [];
+    return s;
+  }
 
   let state;
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
       const parsed = raw ? JSON.parse(raw) : null;
-      state = Object.assign(DEFAULT(), parsed || {});
-      state.settings = Object.assign(DEFAULT().settings, state.settings || {});
+      state = normalize(parsed);
     } catch (e) {
       state = DEFAULT();
     }
   }
-  function save() {
+  /* save(true) = simpan diam-diam (perubahan tampilan saja, tidak disinkronkan) */
+  function save(silent) {
+    if (!silent) state.meta.updatedAt = Date.now();
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { App.toast("Gagal menyimpan: memori penuh"); }
+    if (!silent && window.App && App.Cloud) App.Cloud.queue();
   }
   load();
 
@@ -72,6 +85,8 @@
       save();
     },
     deleteLog(id, logId) {
+      if (!state.deletedLogs.includes(logId)) state.deletedLogs.push(logId);
+      state.deletedLogs = state.deletedLogs.slice(-2000);
       state.logs[id] = (state.logs[id] || []).filter(l => l.id !== logId);
       if (!state.logs[id].length) delete state.logs[id];
       save();
@@ -94,11 +109,22 @@
       const obj = JSON.parse(text);
       const data = obj && obj.data ? obj.data : obj;
       if (!data || typeof data !== "object" || !data.mastered || !data.logs) throw new Error("Format file tidak dikenali");
-      state = Object.assign(DEFAULT(), data);
-      state.settings = Object.assign(DEFAULT().settings, data.settings || {});
+      const uid = state.meta.uid;
+      state = normalize(data);
+      state.meta = { updatedAt: 0, uid };   // akun tetap milik pengguna yang sedang masuk
       save();
     },
-    reset() { state = DEFAULT(); save(); }
+    reset() {
+      const uid = state.meta.uid, name = state.profile.username;
+      const dead = state.deletedLogs.concat(Object.values(state.logs).flat().map(l => l.id)).slice(-2000);
+      state = DEFAULT();
+      state.meta.uid = uid; state.profile.username = name;
+      state.deletedLogs = uid ? dead : [];
+      save();
+    },
+    /* dipakai sinkronisasi akun */
+    replace(s) { state = normalize(s); save(true); },
+    clearLocal() { state = DEFAULT(); save(true); }
   };
 
   window.App = window.App || {};

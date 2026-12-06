@@ -2,10 +2,63 @@
 (function () {
   const S = () => App.Store;
 
+  const G_ICON = `<svg viewBox="0 0 48 48" width="22" height="22" style="stroke:none"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-4z"/></svg>`;
+
+  function syncText() {
+    const C = App.Cloud;
+    if (C.sync === "saving") return "⏳ Menyimpan ke akun…";
+    if (C.sync === "error") return "⚠️ Belum tersimpan ke akun (akan dicoba lagi)";
+    if (C.sync === "ok") return "✅ Tersimpan di akun · " + new Date(C.lastSync).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    return "";
+  }
+
+  function accountCard() {
+    const C = App.Cloud;
+    if (C.status === "disabled") return `<div class="card"><b>Akun online belum aktif</b>
+      <p class="muted small" style="margin:6px 0 0">Saat ini datamu hanya tersimpan di HP ini. Untuk login Google dan simpan data online, pemilik situs perlu mengisi <code>data/firebase-config.js</code> (lihat README).</p></div>`;
+    if (C.status === "loading") return `<div class="card"><p class="muted" style="margin:0">Memuat layanan akun…</p></div>`;
+    if (C.status === "offline") return `<div class="card"><b>Layanan akun tidak terjangkau</b>
+      <p class="muted small" style="margin:6px 0 12px">Mungkin sedang offline. Datamu tetap tersimpan di HP dan bisa dipakai seperti biasa.</p>
+      <button class="btn" data-acct="retry">Coba lagi</button></div>`;
+    if (!C.user) return `<div class="card">
+      <b>Simpan progresmu di akun</b>
+      <p class="muted small" style="margin:6px 0 14px">Masuk dengan Google agar data tetap ada saat kamu keluar, ganti HP, atau menghapus data browser. Data yang sudah ada di HP ini ikut disimpan.</p>
+      <button class="btn g-btn" data-acct="login">${G_ICON} Masuk dengan Google</button></div>`;
+    const u = C.user, name = S().state.profile.username;
+    return `<div class="card">
+      <div class="acct">
+        ${u.photo ? `<img class="avatar" src="${App.esc(u.photo)}" alt="" referrerpolicy="no-referrer" width="48" height="48">` : `<div class="avatar ph">${App.esc((u.name || "?")[0])}</div>`}
+        <div class="acct-info"><b>${App.esc(name || u.name || "Pengguna")}</b><div class="small muted acct-mail">${App.esc(u.email)}</div></div>
+      </div>
+      <label class="field"><span>Username (nama tampilan)</span>
+        <input class="input" id="unameIn" maxlength="20" autocomplete="off" autocapitalize="off" placeholder="mis. budi_calisthenics" value="${App.esc(name)}">
+      </label>
+      <p class="small muted" id="unameErr" style="margin:6px 0 0;min-height:18px">3–20 karakter: huruf, angka, atau _</p>
+      <button class="btn" data-acct="saveName" style="margin-top:8px">Simpan username</button>
+      <p class="small" id="syncStatus" style="margin:14px 0 8px">${syncText()}</p>
+      <div class="btn-row">
+        <button class="btn" data-acct="sync">Sinkron sekarang</button>
+        <button class="btn btn-ghost" data-acct="logout">Keluar</button>
+      </div></div>`;
+  }
+
+  let viewRef = null;
+  App.Cloud.onChange(kind => {
+    if (kind !== "sync" || !viewRef || !location.hash.startsWith("#/pengaturan")) return;
+    const el = document.getElementById("syncStatus");
+    if (el) el.textContent = syncText();
+  });
+
   function render(view) {
+    viewRef = view;
     const st = S().state.settings;
     const logsCount = Object.values(S().state.logs).reduce((n, a) => n + a.length, 0);
     view.innerHTML = `
+      <div class="section">
+        <h3 class="section-title">Akun</h3>
+        ${accountCard()}
+      </div>
+
       <div class="section">
         <h3 class="section-title">Timer</h3>
         <div class="card" style="padding-top:4px;padding-bottom:4px">
@@ -50,8 +103,24 @@
       </div>
 
       <p class="small muted" style="text-align:center;margin-top:28px">
-        Antigravitas.id · semua data tersimpan hanya di HP ini.<br>Latihan dengan aman — pemanasan dulu, hentikan jika nyeri.
+        Antigravitas.id · ${App.Cloud.user ? "data tersimpan di HP ini dan di akun Google-mu." : "data tersimpan di HP ini."}<br>Latihan dengan aman — pemanasan dulu, hentikan jika nyeri.
       </p>`;
+
+    view.querySelectorAll("[data-acct]").forEach(b => b.onclick = async () => {
+      const C = App.Cloud, act = b.dataset.acct;
+      if (act === "login") C.signIn();
+      else if (act === "retry") C.init();
+      else if (act === "sync") { await C.pull(); App.toast(C.sync === "ok" ? "Tersinkron" : "Gagal sinkron"); }
+      else if (act === "logout") { await C.signOut(); }
+      else if (act === "saveName") {
+        const v = view.querySelector("#unameIn").value.trim();
+        const err = view.querySelector("#unameErr");
+        if (v && !/^[A-Za-z0-9_]{3,20}$/.test(v)) { err.textContent = "Username harus 3–20 karakter: huruf, angka, atau _"; err.style.color = "var(--danger)"; return; }
+        S().state.profile.username = v; S().save();
+        err.textContent = "Tersimpan"; err.style.color = "var(--ok)";
+        App.toast("Username disimpan");
+      }
+    });
 
     view.querySelectorAll("[data-set]").forEach(i => i.onchange = () => {
       st[i.dataset.set] = i.checked; S().save();
@@ -82,7 +151,7 @@
     };
 
     view.querySelector("[data-reset]").onclick = async () => {
-      if (!(await App.confirm("Reset semua progres?", "Semua gerakan dikuasai, catatan latihan, dan pengaturan akan dihapus. Tidak bisa dibatalkan.", "Lanjut", true))) return;
+      if (!(await App.confirm("Reset semua progres?", "Semua gerakan dikuasai, catatan latihan, dan pengaturan akan dihapus." + (App.Cloud.user ? " Data di akunmu juga ikut terhapus." : "") + " Tidak bisa dibatalkan.", "Lanjut", true))) return;
       if (!(await App.confirm("Benar-benar yakin?", "Sarankan ekspor backup dulu. Hapus semua data sekarang?", "Hapus semua", true))) return;
       S().reset();
       App.toast("Progres direset");

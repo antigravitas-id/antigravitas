@@ -71,6 +71,16 @@
   }
   route();
 
+  // Akun: muat ulang tampilan kalau data berubah karena sinkronisasi / keluar
+  App.Cloud.onChange(kind => {
+    if (kind === "auth" && location.hash.startsWith("#/pengaturan")) { route(); return; }
+    if (kind !== "data") return;
+    if (!document.getElementById("sheet").hidden) return;
+    if (location.hash.startsWith("#/tes") && App.Store.state.assessmentDone) { location.hash = "#/pohon"; return; }
+    if (!location.hash.startsWith("#/tes")) App.rerender();
+  });
+  App.Cloud.init();
+
   // PWA: daftarkan service worker
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     const hadController = !!navigator.serviceWorker.controller;
