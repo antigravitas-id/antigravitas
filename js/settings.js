@@ -60,6 +60,16 @@
       </div>
 
       <div class="section">
+        <h3 class="section-title">Tampilan</h3>
+        <div class="seg three" id="themeSeg" role="radiogroup" aria-label="Tema">
+          <button data-theme="dark" class="${st.theme === "dark" ? "active" : ""}">🌙 Gelap</button>
+          <button data-theme="light" class="${st.theme === "light" ? "active" : ""}">☀️ Terang</button>
+          <button data-theme="auto" class="${st.theme === "auto" ? "active" : ""}">📱 Auto</button>
+        </div>
+        <p class="small muted" style="margin:8px 2px 0">Otomatis mengikuti pengaturan terang/gelap di HP.</p>
+      </div>
+
+      <div class="section">
         <h3 class="section-title">Timer</h3>
         <div class="card" style="padding-top:4px;padding-bottom:4px">
           <div class="set-row">
@@ -105,6 +115,12 @@
       <p class="small muted" style="text-align:center;margin-top:28px">
         Antigravitas.id · ${App.Cloud.user ? "data tersimpan di HP ini dan di akun Google-mu." : "data tersimpan di HP ini."}<br>Latihan dengan aman — pemanasan dulu, hentikan jika nyeri.
       </p>`;
+
+    view.querySelectorAll("#themeSeg button").forEach(b => b.onclick = () => {
+      st.theme = b.dataset.theme; S().save();
+      window.AGTheme.apply(st.theme);
+      view.querySelectorAll("#themeSeg button").forEach(x => x.classList.toggle("active", x === b));
+    });
 
     view.querySelectorAll("[data-acct]").forEach(b => b.onclick = async () => {
       const C = App.Cloud, act = b.dataset.acct;

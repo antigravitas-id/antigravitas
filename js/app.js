@@ -75,6 +75,7 @@
   App.Cloud.onChange(kind => {
     if (kind === "auth" && location.hash.startsWith("#/pengaturan")) { route(); return; }
     if (kind !== "data") return;
+    window.AGTheme.apply(App.Store.state.settings.theme);
     if (!document.getElementById("sheet").hidden) return;
     if (location.hash.startsWith("#/tes") && App.Store.state.assessmentDone) { location.hash = "#/pohon"; return; }
     if (!location.hash.startsWith("#/tes")) App.rerender();

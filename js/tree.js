@@ -139,7 +139,7 @@
       const cross = e.prasyarat.filter(x => !L.inCat.has(x)).map(x => S().byId[x]);
       const crossTxt = cross.length
         ? `<span class="xreq">+ ${cross.map(c => App.esc(c ? c.nama : "?")).join(", ")}</span>` : "";
-      nodes += `<a class="node ${status}" href="#/gerakan/${e.id}"
+      nodes += `<a class="node ${status}${cross.length ? " hasx" : ""}${p.w < 92 ? " sm" : ""}" href="#/gerakan/${e.id}"
           style="left:${p.x}px; top:${p.y}px; width:${p.w}px; height:${NODE_H}px">
           <span class="badge">${STATUS_ICON[status]}</span>
           <span class="lvl">LV ${e.level}</span>

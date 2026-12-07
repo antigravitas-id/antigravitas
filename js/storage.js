@@ -5,7 +5,7 @@
     version: 1,
     mastered: {},          // { idGerakan: "YYYY-MM-DD" }
     logs: {},              // { idGerakan: [ {id, date, sets, value, note} ] }
-    settings: { restSec: 90, sound: true, vibrate: true },
+    settings: { restSec: 90, sound: true, vibrate: true, theme: "dark" },
     assessmentDone: false,
     lastCategory: "push",
     profile: { username: "" },
@@ -124,7 +124,7 @@
     },
     /* dipakai sinkronisasi akun */
     replace(s) { state = normalize(s); save(true); },
-    clearLocal() { state = DEFAULT(); save(true); }
+    clearLocal() { const theme = state.settings.theme; state = DEFAULT(); state.settings.theme = theme; save(true); }
   };
 
   window.App = window.App || {};

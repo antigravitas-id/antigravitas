@@ -8,7 +8,7 @@ const VERSION = "v1";
 const CACHE = "antigravitas-" + VERSION;
 const SHELL = [
   "./", "./index.html", "./manifest.json", "./css/style.css",
-  "./data/exercises.js", "./data/firebase-config.js", "./js/cloud.js",
+  "./data/exercises.js", "./data/firebase-config.js", "./js/cloud.js", "./js/theme.js",
   "./js/storage.js", "./js/tree.js", "./js/detail.js", "./js/log.js", "./js/timer.js",
   "./js/progress.js", "./js/assessment.js", "./js/settings.js", "./js/app.js",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png"
