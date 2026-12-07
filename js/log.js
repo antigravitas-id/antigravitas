@@ -86,6 +86,7 @@
         <div><b>${logs.length}</b><small>sesi</small></div>
         <div><b>${totalSets}</b><small>total set</small></div>
       </div>
+      ${logs.length >= 2 ? `<div class="card" id="exChart" style="margin-top:12px"></div>` : ""}
       <h3 class="section-title" style="margin-top:20px">Riwayat latihan</h3>
       <div class="card" style="padding-top:4px;padding-bottom:4px">
         ${logs.map(l => `
@@ -98,6 +99,18 @@
             <button class="del" data-del="${l.id}" aria-label="Hapus catatan">${TRASH}</button>
           </div>`).join("")}
       </div>`;
+    const chartEl = el.querySelector("#exChart");
+    if (chartEl) {
+      const fullUnit = ex.tipe === "tahan" ? "detik" : "repetisi";
+      const data = logs.slice(0, 20).reverse().map(l => {
+        const [y, m, d] = l.date.split("-").map(Number);
+        return { label: new Date(y, m - 1, d).toLocaleDateString("id-ID", { day: "numeric", month: "short" }), value: l.value, sets: l.sets, date: l.date };
+      });
+      App.Charts.line(chartEl, data, {
+        title: `Perkembangan ${fullUnit} per set`,
+        fmt: d => `${App.fmtDate(d.date)} · <b>${d.sets} × ${d.value}</b> ${fullUnit}`
+      });
+    }
     el.querySelectorAll("[data-del]").forEach(b => {
       b.onclick = async () => {
         if (await App.confirm("Hapus catatan ini?", "Catatan latihan akan dihapus permanen.", "Hapus", true)) {

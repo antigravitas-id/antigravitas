@@ -5,12 +5,20 @@
     version: 1,
     mastered: {},          // { idGerakan: "YYYY-MM-DD" }
     logs: {},              // { idGerakan: [ {id, date, sets, value, note} ] }
-    settings: { restSec: 90, sound: true, vibrate: true, theme: "dark" },
+    settings: { restSec: 90, sound: true, vibrate: true, theme: "dark", reminder: { on: false, time: "17:00" } },
     assessmentDone: false,
     lastCategory: "push",
     profile: { username: "" },
     deletedLogs: [],       // id catatan yang dihapus (agar tidak "hidup lagi" saat sinkron)
-    meta: { updatedAt: 0, uid: null }
+    meta: { updatedAt: 0, uid: null },
+    workout: {             // latihan harian
+      mode: "auto",        // "auto" = rekomendasi, "custom" = susunan sendiri
+      prefs: { focus: "seimbang", count: 4 },
+      custom: [],          // [{ ex, sets, value }]
+      today: null,         // rencana hari ini
+      completed: []        // tanggal latihan harian yang selesai
+    },
+    badges: {}             // { idLencana: "YYYY-MM-DD" }
   });
   function normalize(o) {
     const s = Object.assign(DEFAULT(), o || {});
@@ -18,6 +26,13 @@
     s.profile = Object.assign({ username: "" }, s.profile || {});
     s.meta = Object.assign({ updatedAt: 0, uid: null }, s.meta || {});
     if (!Array.isArray(s.deletedLogs)) s.deletedLogs = [];
+    s.settings.reminder = Object.assign({ on: false, time: "17:00" }, s.settings.reminder || {});
+    const w = DEFAULT().workout;
+    s.workout = Object.assign(w, s.workout || {});
+    s.workout.prefs = Object.assign(DEFAULT().workout.prefs, s.workout.prefs || {});
+    if (!Array.isArray(s.workout.custom)) s.workout.custom = [];
+    if (!Array.isArray(s.workout.completed)) s.workout.completed = [];
+    if (!s.badges || typeof s.badges !== "object") s.badges = {};
     return s;
   }
 
@@ -36,6 +51,10 @@
     if (!silent) state.meta.updatedAt = Date.now();
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { App.toast("Gagal menyimpan: memori penuh"); }
     if (!silent && window.App && App.Cloud) App.Cloud.queue();
+    if (!silent && window.App) {
+      clearTimeout(save._t);
+      save._t = setTimeout(() => { if (App.Badges) App.Badges.check(); if (App.Reminder) App.Reminder.persist(); }, 50);
+    }
   }
   load();
 

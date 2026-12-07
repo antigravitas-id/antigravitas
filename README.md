@@ -160,6 +160,15 @@ Catatan:
 
 ---
 
+## Fitur latihan & progres
+
+- **Latihan harian** (tab Latihan): *Rekomendasi* otomatis disusun dari gerakan yang sudah terbuka, rekor terakhir, dan otot yang paling lama tidak dilatih (logika di `js/workout.js`, dihitung di HP tanpa internet, bukan AI/LLM). *Custom*: susun sendiri lewat tombol ✏️. Ketuk lingkaran set → timer istirahat jalan; semua set selesai → otomatis tercatat.
+- **Cari & filter** di halaman Pohon (siap dilatih, dikuasai, ada/tanpa video).
+- **Lencana** (`js/badges.js`): daftar syarat lencana bisa ditambah di array `LIST`.
+- **Grafik**: perkembangan per gerakan (halaman detail) dan hari latihan per minggu (Progres).
+- **Pengingat** (Pengaturan → Pengingat): notifikasi harian. Di Android paling andal kalau aplikasi di-*install* ke layar utama; browser bisa menunda notifikasi.
+- **Bagikan progres**: tombol di halaman Progres membuat gambar 1080×1350 untuk Story/WA.
+
 ## Mencoba di komputer
 
 Cukup buka `index.html` di browser. Untuk mencoba fitur PWA/offline, jalankan server lokal:

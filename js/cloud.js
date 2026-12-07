@@ -51,11 +51,22 @@
       out.profile = { username: (r.profile && r.profile.username) || (local.profile && local.profile.username) || "" };
     }
     out.assessmentDone = !!(local.assessmentDone || r.assessmentDone);
+    // latihan harian: susunan & preferensi ikut versi terbaru; hari selesai digabung
+    const lw = local.workout || {}, rw = r.workout || {};
+    const newer = same ? (useRemote ? rw : lw) : (rw.custom ? rw : lw);
+    out.workout = Object.assign({}, lw, {
+      mode: newer.mode || lw.mode, prefs: newer.prefs || lw.prefs, custom: newer.custom || lw.custom || [],
+      today: (lw.today && rw.today && rw.today.date > lw.today.date) || (!lw.today && rw.today) ? rw.today : lw.today,
+      completed: [...new Set([...(lw.completed || []), ...(rw.completed || [])])].sort().slice(-400)
+    });
+    // lencana: gabungkan, simpan tanggal paling awal
+    out.badges = Object.assign({}, r.badges || {});
+    Object.entries(local.badges || {}).forEach(([k, d]) => { if (!out.badges[k] || d < out.badges[k]) out.badges[k] = d; });
     out.meta = { uid, updatedAt: Math.max(lT, rT) };
     return out;
   }
   C.merge = merge;
-  const sig = s => JSON.stringify([s.mastered, s.logs, s.settings, s.profile, s.assessmentDone, s.deletedLogs]);
+  const sig = s => JSON.stringify([s.mastered, s.logs, s.settings, s.profile, s.assessmentDone, s.deletedLogs, s.workout, s.badges]);
 
   /* ---------- kirim / ambil ---------- */
   let timer = null, pushing = false, again = false;

@@ -4,13 +4,14 @@
  * Video YouTube tidak di-cache (tetap butuh internet).
  * Naikkan angka VERSION kalau ingin memaksa cache lama dibersihkan.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "antigravitas-" + VERSION;
 const SHELL = [
   "./", "./index.html", "./manifest.json", "./css/style.css",
   "./data/exercises.js", "./data/firebase-config.js", "./js/cloud.js", "./js/theme.js",
   "./js/storage.js", "./js/tree.js", "./js/detail.js", "./js/log.js", "./js/timer.js",
   "./js/progress.js", "./js/assessment.js", "./js/settings.js", "./js/app.js",
+  "./js/charts.js", "./js/badges.js", "./js/workout.js", "./js/share.js", "./js/reminder.js",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png"
 ];
 
@@ -43,4 +44,39 @@ self.addEventListener("fetch", e => {
       .catch(() => caches.match(req, { ignoreSearch: true })
         .then(r => r || (req.mode === "navigate" ? caches.match("./index.html") : Response.error())))
   );
+});
+
+/* ---------- Pengingat latihan ---------- */
+async function readPrefs() {
+  try { const c = await caches.open("ag-prefs"); const r = await c.match("prefs"); return r ? await r.json() : null; }
+  catch (e) { return null; }
+}
+function todayKey() {
+  const d = new Date(), z = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
+}
+self.addEventListener("periodicsync", e => {
+  if (e.tag !== "ag-reminder") return;
+  e.waitUntil((async () => {
+    const p = await readPrefs();
+    if (!p || !p.on || p.trained === todayKey()) return;
+    const [h, m] = (p.time || "17:00").split(":").map(Number), now = new Date(), due = new Date();
+    due.setHours(h, m, 0, 0);
+    if (now < due || now - due > 5 * 3600 * 1000) return;   // hanya dalam 5 jam setelah jam pengingat
+    const c = await caches.open("ag-prefs"), shown = await c.match("shown");
+    if (shown && (await shown.text()) === todayKey()) return;
+    await c.put("shown", new Response(todayKey()));
+    await self.registration.showNotification("Waktunya latihan 💪", {
+      body: "Latihan harianmu sudah menunggu. Jaga streak-mu!", icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "ag-reminder"
+    });
+  })());
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  e.waitUntil((async () => {
+    const url = new URL("./#/latihan", self.registration.scope).href;
+    const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const c of all) { if ("focus" in c) { if (c.navigate) c.navigate(url); return c.focus(); } }
+    return self.clients.openWindow(url);
+  })());
 });

@@ -8,6 +8,7 @@
   const ROUTES = {
     pohon:      { nav: "pohon",      title: "",            render: (v, p) => App.Tree.render(v, p) },
     gerakan:    { nav: "pohon",      title: "Detail",      back: true, render: (v, p) => App.Detail.render(v, p) },
+    latihan:    { nav: "latihan",    title: "Latihan",     back: p => p[0] === "susun", render: (v, p) => App.Workout.render(v, p) },
     progres:    { nav: "progres",    title: "Progres",     render: v => App.Progress.render(v) },
     timer:      { nav: "timer",      title: "Timer",       render: v => App.Timer.render(v) },
     pengaturan: { nav: "pengaturan", title: "Pengaturan",  render: v => App.Settings.render(v) },
@@ -30,7 +31,7 @@
     view.className = "";
     titleEl.textContent = r.title;
     brandEl.hidden = !!r.title;
-    backBtn.hidden = !r.back;
+    backBtn.hidden = !(typeof r.back === "function" ? r.back(parts.slice(1)) : r.back);
     document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === r.nav));
 
     const y = window.scrollY;
@@ -81,6 +82,8 @@
     if (!location.hash.startsWith("#/tes")) App.rerender();
   });
   App.Cloud.init();
+  App.Badges.check(true);   // lencana dari progres lama: tandai tanpa notifikasi
+  App.Reminder.init();
 
   // PWA: daftarkan service worker
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

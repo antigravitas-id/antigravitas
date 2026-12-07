@@ -97,13 +97,32 @@
           <p>${App.Cloud.user ? "Halo, " + App.esc(App.Cloud.displayName()) + "! " : ""}sudah kamu kuasai. Ketuk node untuk melihat tutorial.</p>
         </div>
       </div>
-      <div class="cat-tabs" id="catTabs">${tabs}</div>
-      <div class="legend">
-        <span><i style="background:var(--dim)"></i>Terkunci</span>
-        <span><i style="background:var(--accent)"></i>Terbuka</span>
-        <span><i style="background:var(--ok)"></i>Dikuasai</span>
+      ${App.Reminder ? App.Reminder.banner() : ""}
+      <div class="search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input class="input" id="treeQ" type="search" placeholder="Cari gerakan…" autocomplete="off" value="${App.esc(search.q)}" aria-label="Cari gerakan">
       </div>
-      <div class="tree" id="tree"></div>`;
+      <div class="filter-chips" role="group" aria-label="Filter">
+        ${FILTERS.map(f => `<button class="fchip ${search.f === f.id ? "active" : ""}" data-f="${f.id}">${f.label}</button>`).join("")}
+      </div>
+      <div id="searchRes"></div>
+      <div id="treeWrap">
+        <div class="cat-tabs" id="catTabs">${tabs}</div>
+        <div class="legend">
+          <span><i style="background:var(--dim)"></i>Terkunci</span>
+          <span><i style="background:var(--accent)"></i>Terbuka</span>
+          <span><i style="background:var(--ok)"></i>Dikuasai</span>
+        </div>
+        <div class="tree" id="tree"></div>
+      </div>`;
+
+    const qIn = view.querySelector("#treeQ");
+    qIn.oninput = () => { search.q = qIn.value; drawSearch(view); };
+    view.querySelectorAll(".fchip").forEach(b => b.onclick = () => {
+      search.f = b.dataset.f;
+      view.querySelectorAll(".fchip").forEach(x => x.classList.toggle("active", x === b));
+      drawSearch(view);
+    });
 
     view.querySelectorAll(".cat-tab").forEach(b => {
       b.onclick = () => { location.replace("#/pohon/" + b.dataset.cat); };
@@ -112,6 +131,43 @@
     if (active) active.scrollIntoView({ inline: "center", block: "nearest" });
 
     drawTree(view.querySelector("#tree"), cat);
+    drawSearch(view);
+  }
+
+  /* ---------- cari & filter ---------- */
+  const FILTERS = [
+    { id: "semua", label: "Semua" },
+    { id: "siap", label: "▶ Siap dilatih" },
+    { id: "dikuasai", label: "✓ Dikuasai" },
+    { id: "video", label: "🎬 Ada video" },
+    { id: "tanpa-video", label: "Tanpa video" }
+  ];
+  const search = { q: "", f: "semua" };
+  function drawSearch(view) {
+    const box = view.querySelector("#searchRes"), wrap = view.querySelector("#treeWrap");
+    const term = search.q.trim().toLowerCase();
+    const active = term || search.f !== "semua";
+    wrap.hidden = !!active;
+    if (!active) { box.innerHTML = ""; return; }
+    const test = {
+      semua: () => true,
+      siap: e => S().status(e.id) === "open",
+      dikuasai: e => S().isMastered(e.id),
+      video: e => !!e.youtubeId,
+      "tanpa-video": e => !e.youtubeId
+    }[search.f];
+    const res = window.EXERCISES.filter(e => test(e) && (!term ||
+      e.nama.toLowerCase().includes(term) || App.catName(e.kategori).toLowerCase().includes(term) || e.deskripsi.toLowerCase().includes(term)))
+      .sort((a, b) => a.level - b.level || a.nama.localeCompare(b.nama));
+    const ICON = { locked: "🔒", open: "▶", mastered: "✓" };
+    box.innerHTML = `<p class="small muted" style="margin:12px 2px 8px">${res.length} gerakan</p>
+      <div class="res-list">${res.map(e => {
+        const st = S().status(e.id);
+        return `<a class="res ${st}" href="#/gerakan/${e.id}">
+          <span class="res-ic">${ICON[st]}</span>
+          <span class="res-main"><b>${App.esc(e.nama)}</b><span class="small muted">${App.esc(App.catName(e.kategori))} · Lv ${e.level}${e.youtubeId ? " · 🎬" : ""}</span></span>
+          <svg viewBox="0 0 24 24" class="res-go"><path d="M9 5l7 7-7 7"/></svg></a>`;
+      }).join("") || `<div class="card empty">Tidak ada gerakan yang cocok.</div>`}</div>`;
   }
 
   function drawTree(el, cat) {

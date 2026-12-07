@@ -58,6 +58,7 @@
     }).join("");
 
     // gerakan terbuka yang siap dilatih (rekomendasi)
+    const badges = App.Badges.status().sort((a, b) => (b.earned - a.earned) || (b.value / b.target - a.value / a.target));
     const ready = window.EXERCISES.filter(e => S().status(e.id) === "open").sort((a, b) => a.level - b.level).slice(0, 6);
 
     view.innerHTML = `
@@ -78,6 +79,18 @@
         </div>
       </div>
 
+      <div class="section"><div class="card" id="weekChart"></div></div>
+
+      <div class="section">
+        <h3 class="section-title">Lencana · ${badges.filter(b => b.earned).length}/${badges.length}</h3>
+        <div class="badges">${badges.map((b, i) => `<button class="badge-c ${b.earned ? "on" : ""}" data-b="${i}">
+            <span class="b-ic">${b.ikon}</span><span class="b-nm">${App.esc(b.nama)}</span>
+            ${b.earned ? "" : `<span class="b-bar"><i style="width:${(b.value / b.target) * 100}%"></i></span>`}
+          </button>`).join("")}</div>
+      </div>
+
+      <div class="section"><button class="btn btn-primary" data-share>📤 Bagikan progres sebagai gambar</button></div>
+
       <div class="section">
         <h3 class="section-title">Dikuasai per kategori · ${mastered} total</h3>
         <div class="card" style="padding-top:8px;padding-bottom:8px">${bars}</div>
@@ -88,6 +101,25 @@
         ${ready.length ? `<div class="chips">${ready.map(e => `<a class="chip open" href="#/gerakan/${e.id}"><span class="dot"></span>${App.esc(e.nama)} · Lv${e.level}</a>`).join("")}</div>`
           : `<p class="muted">Semua gerakan terbuka sudah dikuasai. Luar biasa!</p>`}
       </div>`;
+
+    // hari latihan per minggu (8 minggu terakhir, Senin–Minggu)
+    const weeks = [];
+    const mon = new Date(); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+    for (let w = 7; w >= 0; w--) {
+      const start = new Date(mon); start.setDate(start.getDate() - w * 7);
+      let n = 0;
+      for (let d = 0; d < 7; d++) { const x = new Date(start); x.setDate(x.getDate() + d); if (days.has(S().dateKey(x))) n++; }
+      weeks.push({ label: start.toLocaleDateString("id-ID", { day: "numeric", month: "short" }), value: n });
+    }
+    App.Charts.bars(view.querySelector("#weekChart"), weeks, {
+      title: "Hari latihan per minggu",
+      fmt: d => `Minggu mulai ${d.label}: <b>${d.value}</b> hari latihan`
+    });
+    view.querySelectorAll("[data-b]").forEach(btn => btn.onclick = () => {
+      const b = badges[Number(btn.dataset.b)];
+      App.toast(`${b.ikon} ${b.nama}: ${b.desc}` + (b.earned ? (b.date ? ` · didapat ${App.fmtDate(b.date)}` : "") : ` · ${b.value}/${b.target}`));
+    });
+    view.querySelector("[data-share]").onclick = () => App.Share.open();
 
     view.querySelectorAll("[data-cal]").forEach(b => b.onclick = () => {
       const n = calOffset + Number(b.dataset.cal);

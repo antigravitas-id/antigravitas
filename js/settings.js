@@ -90,6 +90,21 @@
       </div>
 
       <div class="section">
+        <h3 class="section-title">Pengingat latihan</h3>
+        <div class="card" style="padding-top:4px;padding-bottom:4px">
+          <div class="set-row">
+            <div class="lbl"><b>Ingatkan saya</b><small>Kalau hari ini belum latihan</small></div>
+            <label class="switch"><input type="checkbox" id="remOn" ${st.reminder.on ? "checked" : ""}><span></span></label>
+          </div>
+          <div class="set-row">
+            <div class="lbl"><b>Jam</b><small>Waktu pengingat</small></div>
+            <input class="input" type="time" id="remTime" value="${App.esc(st.reminder.time)}" style="width:auto;min-width:120px">
+          </div>
+        </div>
+        <p class="small muted" style="margin:8px 2px 0">${App.Reminder.permissionText()}</p>
+      </div>
+
+      <div class="section">
         <h3 class="section-title">Level</h3>
         <a class="btn" href="#/tes">🎯 Ulangi tes level awal</a>
       </div>
@@ -115,6 +130,11 @@
       <p class="small muted" style="text-align:center;margin-top:28px">
         Antigravitas.id · ${App.Cloud.user ? "data tersimpan di HP ini dan di akun Google-mu." : "data tersimpan di HP ini."}<br>Latihan dengan aman — pemanasan dulu, hentikan jika nyeri.
       </p>`;
+
+    view.querySelector("#remOn").onchange = async e => { await App.Reminder.enable(e.target.checked); render(view); };
+    view.querySelector("#remTime").onchange = e => {
+      st.reminder.time = e.target.value || "17:00"; S().save(); App.Reminder.persist(); App.Reminder.schedule(); App.toast("Jam pengingat disimpan");
+    };
 
     view.querySelectorAll("#themeSeg button").forEach(b => b.onclick = () => {
       st.theme = b.dataset.theme; S().save();
