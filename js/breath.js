@@ -290,7 +290,7 @@
     if (ch) {
       const data = ss.filter(x => x.mode === "power" && x.rounds && x.rounds.length).slice(-20).map(x => {
         const [y, m, d] = x.date.split("-").map(Number);
-        return { label: new Date(y, m - 1, d).toLocaleDateString("id-ID", { day: "numeric", month: "short" }), value: Math.max(...x.rounds), date: x.date };
+        return { label: new Date(y, m - 1, d).toLocaleDateString(App.locale, { day: "numeric", month: "short" }), value: Math.max(...x.rounds), date: x.date };
       });
       App.Charts.line(ch, data, { title: "Tahan napas terlama per sesi (detik)", fmt: d => `${App.fmtDate(d.date)} · <b>${mmss(d.value)}</b>` });
     }

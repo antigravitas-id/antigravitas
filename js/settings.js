@@ -8,7 +8,7 @@
     const C = App.Cloud;
     if (C.sync === "saving") return "⏳ Menyimpan ke akun…";
     if (C.sync === "error") return "⚠️ Belum tersimpan ke akun (akan dicoba lagi)";
-    if (C.sync === "ok") return "✅ Tersimpan di akun · " + new Date(C.lastSync).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    if (C.sync === "ok") return "✅ Tersimpan di akun · " + new Date(C.lastSync).toLocaleTimeString(App.locale, { hour: "2-digit", minute: "2-digit" });
     return "";
   }
 
@@ -67,6 +67,15 @@
           <button data-theme="auto" class="${st.theme === "auto" ? "active" : ""}">📱 Auto</button>
         </div>
         <p class="small muted" style="margin:8px 2px 0">Otomatis mengikuti pengaturan terang/gelap di HP.</p>
+        <div class="card" style="margin-top:12px;padding-top:4px;padding-bottom:4px">
+          <div class="set-row">
+            <div class="lbl"><b>🌐 Bahasa</b><small>Language</small></div>
+            <select class="input" id="langSel" style="width:auto;min-width:150px" data-noi18n>
+              <option value="" ${!st.lang ? "selected" : ""}>Auto (HP)</option>
+              ${window.AGI18N.LANGS.map(l => `<option value="${l.id}" ${st.lang === l.id ? "selected" : ""}>${l.nama}</option>`).join("")}
+            </select>
+          </div>
+        </div>
       </div>
 
       <div class="section">
@@ -137,6 +146,7 @@
       st.reminder.time = e.target.value || "17:00"; S().save(); App.Reminder.persist(); App.Reminder.schedule(); App.toast("Jam pengingat disimpan");
     };
 
+    view.querySelector("#langSel").onchange = e => { st.lang = e.target.value; S().save(); setTimeout(() => location.reload(), 150); };
     view.querySelectorAll("#themeSeg button").forEach(b => b.onclick = () => {
       st.theme = b.dataset.theme; S().save();
       window.AGTheme.apply(st.theme);

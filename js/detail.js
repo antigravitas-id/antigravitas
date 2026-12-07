@@ -120,7 +120,7 @@
       if (status === "locked" && !(await App.confirm("Prasyarat belum dikuasai", "Kamu yakin sudah menguasai gerakan ini? Prasyaratnya belum ditandai.", "Tetap tandai"))) return;
       S().setMastered(ex.id, true);
       const unlocked = next.filter(id => S().isUnlocked(id) && !S().isMastered(id)).map(id => S().byId[id].nama);
-      App.toast(unlocked.length ? `🎉 Dikuasai! Terbuka: ${unlocked.join(", ")}` : "🎉 Gerakan dikuasai!");
+      App.toast(unlocked.length ? `🎉 ${App.t("Dikuasai! Terbuka:")} ${unlocked.join(", ")}` : "🎉 Gerakan dikuasai!");
       if (navigator.vibrate && S().state.settings.vibrate) navigator.vibrate(60);
       App.rerender();
     };

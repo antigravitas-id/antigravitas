@@ -27,7 +27,7 @@
     localStorage.setItem(key, "1");
     try {
       const reg = await navigator.serviceWorker.ready;
-      reg.showNotification("Waktunya latihan 💪", { body: "Latihan harianmu sudah menunggu. Jaga streak-mu!", icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "ag-reminder" });
+      reg.showNotification(App.t("Waktunya latihan 💪"), { body: App.t("Latihan harianmu sudah menunggu. Jaga streak-mu!"), icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "ag-reminder" });
     } catch (e) { /* tidak didukung */ }
   }
 
@@ -43,7 +43,7 @@
   async function persist() {
     try {
       const c = await caches.open("ag-prefs");
-      await c.put("prefs", new Response(JSON.stringify({ on: cfg().on, time: cfg().time, trained: trainedToday() ? S().today() : "" })));
+      await c.put("prefs", new Response(JSON.stringify({ on: cfg().on, time: cfg().time, trained: trainedToday() ? S().today() : "", title: App.t("Waktunya latihan 💪"), body: App.t("Latihan harianmu sudah menunggu. Jaga streak-mu!") })));
     } catch (e) { /* abaikan */ }
   }
 

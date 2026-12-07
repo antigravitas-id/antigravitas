@@ -30,7 +30,7 @@
     const startDow = (first.getDay() + 6) % 7; // Senin = 0
     const todayKey = S().today();
     let count = 0;
-    let cells = ["Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg"].map(d => `<div class="dow">${d}</div>`).join("");
+    let cells = (App.locale === "id-ID" ? ["Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg"] : [0, 1, 2, 3, 4, 5, 6].map(i => new Date(2024, 0, 1 + i).toLocaleDateString(App.locale, { weekday: "short" }))).map(d => `<div class="dow">${d}</div>`).join("");
     for (let i = 0; i < startDow; i++) cells += `<div></div>`;
     for (let d = 1; d <= daysInMonth; d++) {
       const k = S().dateKey(new Date(first.getFullYear(), first.getMonth(), d));
@@ -38,7 +38,7 @@
       if (on) count++;
       cells += `<div class="d ${on ? "on" : ""} ${k === todayKey ? "today" : ""}">${d}</div>`;
     }
-    const label = first.toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+    const label = first.toLocaleDateString(App.locale, { month: "long", year: "numeric" });
     return { html: cells, label, count };
   }
 
@@ -109,7 +109,7 @@
       const start = new Date(mon); start.setDate(start.getDate() - w * 7);
       let n = 0;
       for (let d = 0; d < 7; d++) { const x = new Date(start); x.setDate(x.getDate() + d); if (days.has(S().dateKey(x))) n++; }
-      weeks.push({ label: start.toLocaleDateString("id-ID", { day: "numeric", month: "short" }), value: n });
+      weeks.push({ label: start.toLocaleDateString(App.locale, { day: "numeric", month: "short" }), value: n });
     }
     App.Charts.bars(view.querySelector("#weekChart"), weeks, {
       title: "Hari latihan per minggu",
@@ -117,7 +117,7 @@
     });
     view.querySelectorAll("[data-b]").forEach(btn => btn.onclick = () => {
       const b = badges[Number(btn.dataset.b)];
-      App.toast(`${b.ikon} ${b.nama}: ${b.desc}` + (b.earned ? (b.date ? ` · didapat ${App.fmtDate(b.date)}` : "") : ` · ${b.value}/${b.target}`));
+      App.toast(`${b.ikon} ${App.t(b.nama)}: ${App.t(b.desc)}` + (b.earned ? (b.date ? ` · ${App.t("didapat")} ${App.fmtDate(b.date)}` : "") : ` · ${b.value}/${b.target}`));
     });
     view.querySelector("[data-share]").onclick = () => App.Share.open();
 

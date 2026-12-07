@@ -21,7 +21,7 @@
     { v: "jaga",  label: "⚖️ Jaga berat" },
     { v: "naik",  label: "💪 Tambah otot" }
   ];
-  const fmt = n => Math.round(n).toLocaleString("id-ID");
+  const fmt = n => Math.round(n).toLocaleString(App.locale);
   const r1 = n => Math.round(n * 10) / 10;
 
   let curDate = null;      // tanggal yang sedang dilihat
@@ -385,7 +385,7 @@
       for (let i = 6; i >= 0; i--) {
         const dt = new Date(); dt.setDate(dt.getDate() - i);
         const k = S().dateKey(dt);
-        data.push({ label: dt.toLocaleDateString("id-ID", { weekday: "short" }), value: Math.round(totals(day(k).items).k), date: k });
+        data.push({ label: dt.toLocaleDateString(App.locale, { weekday: "short" }), value: Math.round(totals(day(k).items).k), date: k });
       }
       App.Charts.bars(ch, data, { title: "Kalori 7 hari terakhir", fmt: x => `${App.fmtDate(x.date)}: <b>${fmt(x.value)}</b> kkal${T ? ` (target ${fmt(T.k)})` : ""}` });
     }

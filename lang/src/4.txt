@@ -1,0 +1,137 @@
+# Batch 4: fragmen, pola angka, label emoji
+Core ‖ Core ‖ Core ‖ Gainage ‖ Core ‖ Core ‖ 核心 ‖ الجذع ‖ कोर
+Dip ‖ Dip ‖ Dip ‖ Dips ‖ Fondos ‖ Dips ‖ 臂屈伸 ‖ الغطس ‖ डिप
+Handstand ‖ Handstand ‖ Handstand ‖ Équilibre ‖ Pino ‖ Pino ‖ 倒立 ‖ الوقوف على اليدين ‖ हैंडस्टैंड
+Planche ‖ Planche ‖ Planche ‖ Planche ‖ Plancha ‖ Planche ‖ 俄挺 ‖ البلانش ‖ प्लांच
+Pull ‖ Pull ‖ Ziehen ‖ Tirage ‖ Tirón ‖ Puxar ‖ 拉 ‖ السحب ‖ पुल
+Push ‖ Push ‖ Drücken ‖ Poussée ‖ Empuje ‖ Empurrar ‖ 推 ‖ الدفع ‖ पुश
+Rings ‖ Rings ‖ Ringe ‖ Anneaux ‖ Anillas ‖ Argolas ‖ 吊环 ‖ الحلقات ‖ रिंग्स
+Front Lever ‖ Front Lever ‖ Front Lever ‖ Front lever ‖ Front lever ‖ Front lever ‖ 前水平 ‖ الفرونت ليفر ‖ फ्रंट लीवर
+Back Lever ‖ Back Lever ‖ Back Lever ‖ Back lever ‖ Back lever ‖ Back lever ‖ 后水平 ‖ الباك ليفر ‖ बैक लीवर
+Muscle Up ‖ Muscle-Up ‖ Muscle-up ‖ Muscle-up ‖ Muscle-up ‖ Muscle-up ‖ 双力臂 ‖ المسل أب ‖ मसल-अप
+Human Flag ‖ Human Flag ‖ Human Flag ‖ Drapeau humain ‖ Bandera humana ‖ Bandeira humana ‖ 人体旗帜 ‖ العلم البشري ‖ ह्यूमन फ़्लैग
+Antigravitas ‖ Antigravitas ‖ Antigravitas ‖ Antigravitas ‖ Antigravitas ‖ Antigravitas ‖ Antigravitas ‖ Antigravitas ‖ Antigravitas
+.id ‖ .id ‖ .id ‖ .id ‖ .id ‖ .id ‖ .id ‖ .id ‖ .id
+x ‖ x ‖ x ‖ x ‖ x ‖ x ‖ x ‖ x ‖ x
+Inhale ‖ Inhale ‖ Einatmen ‖ Inspire ‖ Inhala ‖ Inspira ‖ 吸气 ‖ الشهيق ‖ साँस लें
+Exhale ‖ Exhale ‖ Ausatmen ‖ Expire ‖ Exhala ‖ Expira ‖ 呼气 ‖ الزفير ‖ साँस छोड़ें
+Diganti dengan {s} ‖ Replaced with {s} ‖ Ersetzt durch {s} ‖ Remplacé par {s} ‖ Sustituido por {s} ‖ Substituído por {s} ‖ 已替换为 {s} ‖ تم الاستبدال بـ {s} ‖ {s} से बदला गया
+Minggu mulai {s}: ‖ Week starting {s}: ‖ Woche ab {s}: ‖ Semaine du {s} : ‖ Semana del {s}: ‖ Semana de {s}: ‖ 从 {s} 开始的一周： ‖ الأسبوع بدءًا من {s}: ‖ {s} से शुरू सप्ताह:
+± {1} menit ‖ ± {1} min ‖ ± {1} Min. ‖ ± {1} min ‖ ± {1} min ‖ ± {1} min ‖ 约 {1} 分钟 ‖ ± {1} دقيقة ‖ ± {1} मिनट
+Napas {1}{2}{3} ‖ {1}{2}{3} Breathing ‖ {1}{2}{3}-Atmung ‖ Respiration {1}{2}{3} ‖ Respiración {1}{2}{3} ‖ Respiração {1}{2}{3} ‖ {1}{2}{3} 呼吸法 ‖ تنفس {1}{2}{3} ‖ {1}{2}{3} साँस
+Peluit mulai/berhenti, ding-dong {1} detik terakhir, bip {2}{3}{4} ‖ Whistle at start/stop, ding-dong in the last {1} seconds, beeps {2}{3}{4} ‖ Pfiff bei Start/Stopp, Ding-Dong in den letzten {1} Sekunden, Pieptöne {2}{3}{4} ‖ Sifflet au départ/à l'arrêt, ding-dong les {1} dernières secondes, bips {2}{3}{4} ‖ Silbato al empezar/parar, ding-dong en los últimos {1} segundos, pitidos {2}{3}{4} ‖ Apito no início/fim, ding-dong nos últimos {1} segundos, bipes {2}{3}{4} ‖ 开始/停止时吹哨，最后 {1} 秒叮咚提示，倒数哔声 {2}{3}{4} ‖ صافرة عند البدء/التوقف، رنين في آخر {1} ثوانٍ، صفير {2}{3}{4} ‖ शुरू/रुकने पर सीटी, आखिरी {1} सेकंड में डिंग-डॉन्ग, बीप {2}{3}{4}
+🔊 Peluit saat mulai & berhenti · ding-dong {1} detik terakhir · bip {2}{3}{4} ‖ 🔊 Whistle at start & stop · ding-dong in the last {1} seconds · beeps {2}{3}{4} ‖ 🔊 Pfiff bei Start & Stopp · Ding-Dong in den letzten {1} Sekunden · Pieptöne {2}{3}{4} ‖ 🔊 Sifflet au départ et à l'arrêt · ding-dong les {1} dernières secondes · bips {2}{3}{4} ‖ 🔊 Silbato al empezar y parar · ding-dong en los últimos {1} segundos · pitidos {2}{3}{4} ‖ 🔊 Apito no início e fim · ding-dong nos últimos {1} segundos · bipes {2}{3}{4} ‖ 🔊 开始和停止时吹哨 · 最后 {1} 秒叮咚 · 哔声 {2}{3}{4} ‖ 🔊 صافرة عند البدء والتوقف · رنين في آخر {1} ثوانٍ · صفير {2}{3}{4} ‖ 🔊 शुरू और रुकने पर सीटी · आखिरी {1} सेकंड डिंग-डॉन्ग · बीप {2}{3}{4}
+Ulangi {1} ronde. Waktu tahan napasmu dicatat sebagai rekor. ‖ Repeat {1} rounds. Your breath-hold time is saved as a record. ‖ {1} Runden wiederholen. Deine Luftanhaltezeit wird als Rekord gespeichert. ‖ Répète {1} tours. Ton temps d'apnée est enregistré comme record. ‖ Repite {1} rondas. Tu tiempo de apnea se guarda como récord. ‖ Repete {1} rondas. O teu tempo de apneia fica como recorde. ‖ 重复 {1} 轮。你的憋气时间会被记录为纪录。 ‖ كرّر {1} جولات. يُسجَّل زمن حبس نفسك كرقم قياسي. ‖ {1} राउंड दोहराएँ। साँस रोकने का समय रिकॉर्ड के रूप में सहेजा जाता है।
+Ulangi {1}–{2} kali. Bahu tetap turun dan rileks. ‖ Repeat {1}–{2} times. Keep your shoulders down and relaxed. ‖ {1}–{2} Mal wiederholen. Schultern unten und locker lassen. ‖ Répète {1} à {2} fois. Épaules basses et détendues. ‖ Repite {1}–{2} veces. Hombros abajo y relajados. ‖ Repete {1}–{2} vezes. Ombros em baixo e relaxados. ‖ 重复 {1}–{2} 次。肩膀保持下沉放松。 ‖ كرّر {1}–{2} مرات. أبقِ كتفيك منخفضين ومرتاحين. ‖ {1}–{2} बार दोहराएँ। कंधे नीचे और ढीले रखें।
+Untuk gerakan tahan (plank, L-sit, lever…). Pilih durasi: ‖ For hold exercises (plank, L-sit, lever…). Choose a duration: ‖ Für Halteübungen (Plank, L-Sit, Lever…). Dauer wählen: ‖ Pour les maintiens (gainage, L-sit, lever…). Choisis une durée : ‖ Para ejercicios isométricos (plancha, L-sit, lever…). Elige duración: ‖ Para exercícios isométricos (prancha, L-sit, lever…). Escolhe a duração: ‖ 用于静态保持动作（平板支撑、L 坐、水平…）。选择时长： ‖ لتمارين الثبات (البلانك، L-sit، الليفر…). اختر المدة: ‖ होल्ड व्यायाम के लिए (प्लैंक, L-सिट, लीवर…)। अवधि चुनें:
+Untuk tahan statis (plank, L-sit, lever): napas pendek dan teratur sambil perut tetap kencang, ‖ For static holds (plank, L-sit, lever): short, steady breaths while keeping your core tight, ‖ Bei statischen Halten (Plank, L-Sit, Lever): kurz und gleichmäßig atmen, Bauch fest, ‖ Pour les maintiens statiques (gainage, L-sit, lever) : respirations courtes et régulières, ventre gainé, ‖ En isométricos (plancha, L-sit, lever): respiraciones cortas y regulares con el abdomen firme, ‖ Em isométricos (prancha, L-sit, lever): respirações curtas e regulares com o abdómen firme, ‖ 静态保持（平板支撑、L 坐、水平）时：短而规律地呼吸，同时收紧腹部， ‖ في الثبات (البلانك، L-sit، الليفر): أنفاس قصيرة ومنتظمة مع شدّ البطن، ‖ स्थिर होल्ड (प्लैंक, L-सिट, लीवर) में: पेट कसकर छोटी, नियमित साँसें लें,
+jangan menahan napas ‖ don't hold your breath ‖ halte nicht die Luft an ‖ ne bloque pas ta respiration ‖ no aguantes la respiración ‖ não sustenhas a respiração ‖ 不要憋气 ‖ لا تحبس أنفاسك ‖ साँस न रोकें
+lama. ‖ for long. ‖ zu lange. ‖ longtemps. ‖ mucho rato. ‖ muito tempo. ‖ 太久。 ‖ طويلًا. ‖ ज़्यादा देर।
+Zona bahaya ‖ Danger zone ‖ Gefahrenzone ‖ Zone de danger ‖ Zona de peligro ‖ Zona de perigo ‖ 危险区域 ‖ منطقة الخطر ‖ खतरे का क्षेत्र
+dada penuh, rileks ‖ chest full, relax ‖ Brust voll, locker ‖ poitrine pleine, détends-toi ‖ pecho lleno, relájate ‖ peito cheio, relaxa ‖ 胸腔充满，放松 ‖ صدر ممتلئ، استرخِ ‖ छाती भरी, आराम से
+dalam, lewat hidung atau mulut ‖ deep, through nose or mouth ‖ tief, durch Nase oder Mund ‖ profond, par le nez ou la bouche ‖ profundo, por nariz o boca ‖ fundo, pelo nariz ou boca ‖ 深呼吸，用鼻或口 ‖ بعمق، من الأنف أو الفم ‖ गहरी, नाक या मुँह से
+dari {1} dikuasai ‖ of {1} mastered ‖ von {1} gemeistert ‖ sur {1} maîtrisés ‖ de {1} dominados ‖ de {1} dominados ‖ / {1} 已掌握 ‖ من {1} متقنة ‖ / {1} में महारत
+detik ‖ seconds ‖ Sekunden ‖ secondes ‖ segundos ‖ segundos ‖ 秒 ‖ ثوانٍ ‖ सेकंड
+g karbo ‖ g carbs ‖ g Kohlenhydrate ‖ g glucides ‖ g carbohidratos ‖ g hidratos ‖ 克碳水 ‖ غ كربوهيدرات ‖ g कार्ब्स
+g protein ‖ g protein ‖ g Protein ‖ g protéines ‖ g proteína ‖ g proteína ‖ 克蛋白质 ‖ غ بروتين ‖ g प्रोटीन
+gelas air ‖ glasses of water ‖ Gläser Wasser ‖ verres d'eau ‖ vasos de agua ‖ copos de água ‖ 杯水 ‖ أكواب ماء ‖ गिलास पानी
+hari latihan ‖ training days ‖ Trainingstage ‖ jours d'entraînement ‖ días de entreno ‖ dias de treino ‖ 训练天数 ‖ أيام التمرين ‖ अभ्यास दिन
+isi paru-paru sampai penuh ‖ fill your lungs completely ‖ Lunge ganz füllen ‖ remplis complètement tes poumons ‖ llena los pulmones por completo ‖ enche completamente os pulmões ‖ 吸满整个肺部 ‖ املأ رئتيك تمامًا ‖ फेफड़े पूरे भरें
+lepaskan saja, jangan dipaksa ‖ just let go, don't force it ‖ einfach loslassen, nicht forcieren ‖ relâche, sans forcer ‖ suelta, sin forzar ‖ solta, sem forçar ‖ 自然呼出，不要用力 ‖ أطلقه فقط، دون إجبار ‖ बस छोड़ दें, ज़ोर न लगाएँ
+menit total ‖ minutes total ‖ Minuten gesamt ‖ minutes au total ‖ minutos en total ‖ minutos no total ‖ 总分钟 ‖ دقائق إجمالًا ‖ कुल मिनट
+pelan lewat hidung, perut mengembang ‖ slowly through the nose, belly expands ‖ langsam durch die Nase, Bauch dehnt sich ‖ lentement par le nez, le ventre se gonfle ‖ despacio por la nariz, el abdomen se expande ‖ devagar pelo nariz, a barriga expande ‖ 用鼻子慢慢吸，腹部鼓起 ‖ ببطء من الأنف، ينتفخ البطن ‖ धीरे नाक से, पेट फूले
+pelan lewat hidung: yang naik ‖ slowly through the nose: what rises is your ‖ langsam durch die Nase: es hebt sich der ‖ lentement par le nez : c'est le ‖ despacio por la nariz: lo que sube es el ‖ devagar pelo nariz: o que sobe é a ‖ 用鼻子慢慢吸：上升的是 ‖ ببطء من الأنف: الذي يرتفع هو ‖ धीरे नाक से: ऊपर उठे
+perut ‖ belly ‖ Bauch ‖ ventre qui monte ‖ abdomen ‖ barriga ‖ 腹部 ‖ البطن ‖ पेट
+, dada hampir diam. ‖ , chest barely moves. ‖ , die Brust bleibt fast ruhig. ‖ , la poitrine bouge à peine. ‖ , el pecho casi no se mueve. ‖ , o peito quase não mexe. ‖ ，胸部几乎不动。 ‖ ، والصدر يكاد لا يتحرك. ‖ , छाती लगभग स्थिर।
+pelan lewat mulut / hidung ‖ slowly through mouth / nose ‖ langsam durch Mund / Nase ‖ lentement par la bouche / le nez ‖ despacio por boca / nariz ‖ devagar pela boca / nariz ‖ 用口/鼻慢慢呼 ‖ ببطء من الفم / الأنف ‖ धीरे मुँह / नाक से
+pelan lewat mulut/hidung, perut kembali turun. Buang napas sedikit lebih lama dari tarik napas. ‖ slowly through mouth/nose, belly falls back. Exhale a little longer than you inhale. ‖ langsam durch Mund/Nase, der Bauch senkt sich. Etwas länger aus- als einatmen. ‖ lentement par la bouche/le nez, le ventre redescend. Expire un peu plus longtemps que tu n'inspires. ‖ despacio por boca/nariz, el abdomen baja. Exhala un poco más largo que la inhalación. ‖ devagar pela boca/nariz, a barriga volta a descer. Expira um pouco mais longo do que inspiras. ‖ 用口/鼻慢慢呼，腹部回落。呼气比吸气稍长。 ‖ ببطء من الفم/الأنف، يعود البطن للأسفل. اجعل الزفير أطول قليلًا من الشهيق. ‖ धीरे मुँह/नाक से, पेट वापस नीचे। साँस छोड़ना लेने से थोड़ा लंबा रखें।
+rekor tahan ‖ hold record ‖ Halterekord ‖ record d'apnée ‖ récord de apnea ‖ recorde de apneia ‖ 憋气纪录 ‖ رقم الحبس ‖ होल्ड रिकॉर्ड
+rep / set ‖ reps / set ‖ Wdh. / Satz ‖ rép. / série ‖ reps / serie ‖ reps / série ‖ 次 / 组 ‖ تكرار / مجموعة ‖ रेप / सेट
+repetisi ‖ reps ‖ Wiederholungen ‖ répétitions ‖ repeticiones ‖ repetições ‖ 次 ‖ تكرارات ‖ रेप्स
+rileks, bahu turun ‖ relax, shoulders down ‖ locker, Schultern unten ‖ détends-toi, épaules basses ‖ relájate, hombros abajo ‖ relaxa, ombros em baixo ‖ 放松，肩膀下沉 ‖ استرخِ، الكتفان للأسفل ‖ आराम, कंधे नीचे
+ronde berikutnya segera dimulai ‖ next round starts soon ‖ nächste Runde beginnt gleich ‖ le tour suivant commence bientôt ‖ la siguiente ronda empieza pronto ‖ a próxima ronda começa já ‖ 下一轮即将开始 ‖ الجولة التالية تبدأ قريبًا ‖ अगला राउंड जल्द शुरू
+selesai sebentar lagi ‖ almost done ‖ gleich fertig ‖ presque fini ‖ casi terminado ‖ quase a terminar ‖ 即将完成 ‖ أوشكت على الانتهاء ‖ लगभग पूरा
+sesi ‖ sessions ‖ Sitzungen ‖ séances ‖ sesiones ‖ sessões ‖ 次 ‖ جلسات ‖ सत्र
+sesi napas ‖ breathing sessions ‖ Atemübungen ‖ séances de respiration ‖ sesiones de respiración ‖ sessões de respiração ‖ 呼吸练习 ‖ جلسات تنفس ‖ साँस सत्र
+streak terlama ‖ longest streak ‖ längste Serie ‖ plus longue série ‖ racha más larga ‖ maior sequência ‖ 最长连续 ‖ أطول سلسلة ‖ सबसे लंबी लय
+sudah kamu kuasai. Ketuk node untuk melihat tutorial. ‖ mastered. Tap a node to see its tutorial. ‖ gemeistert. Tippe auf einen Knoten für das Tutorial. ‖ maîtrisés. Touche un nœud pour voir le tutoriel. ‖ dominados. Toca un nodo para ver el tutorial. ‖ dominados. Toca num nó para ver o tutorial. ‖ 已掌握。点击节点查看教程。 ‖ أتقنتها. اضغط على عقدة لرؤية الشرح. ‖ में महारत। ट्यूटोरियल देखने के लिए नोड टैप करें।
+tarik {1} · buang {2} (buang lebih panjang) ‖ in {1} · out {2} (longer exhale) ‖ ein {1} · aus {2} (länger ausatmen) ‖ inspire {1} · expire {2} (expiration plus longue) ‖ inhala {1} · exhala {2} (exhalación más larga) ‖ inspira {1} · expira {2} (expiração mais longa) ‖ 吸 {1} · 呼 {2}（呼气更长） ‖ شهيق {1} · زفير {2} (زفير أطول) ‖ साँस लें {1} · छोड़ें {2} (छोड़ना लंबा)
+tarik {1} · tahan {2} · buang {3} ‖ in {1} · hold {2} · out {3} ‖ ein {1} · halten {2} · aus {3} ‖ inspire {1} · retiens {2} · expire {3} ‖ inhala {1} · aguanta {2} · exhala {3} ‖ inspira {1} · segura {2} · expira {3} ‖ 吸 {1} · 屏 {2} · 呼 {3} ‖ شهيق {1} · حبس {2} · زفير {3} ‖ लें {1} · रोकें {2} · छोड़ें {3}
+tarik {1} · tahan {2} · buang {3} · tahan {4} ‖ in {1} · hold {2} · out {3} · hold {4} ‖ ein {1} · halten {2} · aus {3} · halten {4} ‖ inspire {1} · retiens {2} · expire {3} · retiens {4} ‖ inhala {1} · aguanta {2} · exhala {3} · aguanta {4} ‖ inspira {1} · segura {2} · expira {3} · segura {4} ‖ 吸 {1} · 屏 {2} · 呼 {3} · 屏 {4} ‖ شهيق {1} · حبس {2} · زفير {3} · حبس {4} ‖ लें {1} · रोकें {2} · छोड़ें {3} · रोकें {4}
+tetap rileks ‖ stay relaxed ‖ locker bleiben ‖ reste détendu ‖ mantente relajado ‖ mantém-te relaxado ‖ 保持放松 ‖ ابقَ مسترخيًا ‖ आराम में रहें
+total set ‖ total sets ‖ Sätze gesamt ‖ séries au total ‖ series totales ‖ séries no total ‖ 总组数 ‖ إجمالي المجموعات ‖ कुल सेट
+{1} / {2} g ‖ {1} / {2} g ‖ {1} / {2} g ‖ {1} / {2} g ‖ {1} / {2} g ‖ {1} / {2} g ‖ {1} / {2} 克 ‖ {1} / {2} غ ‖ {1} / {2} g
+{1} g ‖ {1} g ‖ {1} g ‖ {1} g ‖ {1} g ‖ {1} g ‖ {1} 克 ‖ {1} غ ‖ {1} g
+{1} g P ‖ {1} g P ‖ {1} g P ‖ {1} g P ‖ {1} g P ‖ {1} g P ‖ 蛋白 {1} 克 ‖ {1} غ ب ‖ {1} g P
+{1} g protein ‖ {1} g protein ‖ {1} g Protein ‖ {1} g protéines ‖ {1} g proteína ‖ {1} g proteína ‖ {1} 克蛋白质 ‖ {1} غ بروتين ‖ {1} g प्रोटीन
+{1} kkal ‖ {1} kcal ‖ {1} kcal ‖ {1} kcal ‖ {1} kcal ‖ {1} kcal ‖ {1} 千卡 ‖ {1} سعرة ‖ {1} kcal
+kkal ‖ kcal ‖ kcal ‖ kcal ‖ kcal ‖ kcal ‖ 千卡 ‖ سعرة ‖ kcal
+kkal (target {1}) ‖ kcal (target {1}) ‖ kcal (Ziel {1}) ‖ kcal (objectif {1}) ‖ kcal (meta {1}) ‖ kcal (meta {1}) ‖ 千卡（目标 {1}） ‖ سعرة (الهدف {1}) ‖ kcal (लक्ष्य {1})
+{1} dari {2} gelas ({3} ml) ‖ {1} of {2} glasses ({3} ml) ‖ {1} von {2} Gläsern ({3} ml) ‖ {1} sur {2} verres ({3} ml) ‖ {1} de {2} vasos ({3} ml) ‖ {1} de {2} copos ({3} ml) ‖ {2} 杯中已喝 {1} 杯（{3} 毫升） ‖ {1} من {2} أكواب ({3} مل) ‖ {2} में से {1} गिलास ({3} ml)
+{1} dari {2} gerakan ‖ {1} of {2} exercises ‖ {1} von {2} Übungen ‖ {1} exercices sur {2} ‖ {1} de {2} ejercicios ‖ {1} de {2} exercícios ‖ {2} 个动作中的 {1} 个 ‖ {1} من {2} تمرينًا ‖ {2} में से {1} व्यायाम
+{1} dari {2} gerakan selesai ‖ {1} of {2} exercises done ‖ {1} von {2} Übungen erledigt ‖ {1} exercices sur {2} faits ‖ {1} de {2} ejercicios hechos ‖ {1} de {2} exercícios feitos ‖ 已完成 {1}/{2} 个动作 ‖ أُنجز {1} من {2} تمرينًا ‖ {2} में से {1} व्यायाम पूरे
+{1} detik ‖ {1} seconds ‖ {1} Sekunden ‖ {1} secondes ‖ {1} segundos ‖ {1} segundos ‖ {1} 秒 ‖ {1} ثانية ‖ {1} सेकंड
+{1} dtk ‖ {1} s ‖ {1} s ‖ {1} s ‖ {1} s ‖ {1} s ‖ {1} 秒 ‖ {1} ث ‖ {1} से.
+{1} gerakan ‖ {1} exercises ‖ {1} Übungen ‖ {1} exercices ‖ {1} ejercicios ‖ {1} exercícios ‖ {1} 个动作 ‖ {1} تمارين ‖ {1} व्यायाम
+{1} gerakan dikuasai ‖ {1} exercises mastered ‖ {1} Übungen gemeistert ‖ {1} exercices maîtrisés ‖ {1} ejercicios dominados ‖ {1} exercícios dominados ‖ 已掌握 {1} 个动作 ‖ {1} تمارين متقنة ‖ {1} व्यायामों में महारत
+{1} catatan latihan. Simpan file backup sebelum ganti HP atau menghapus data browser. ‖ {1} workout entries. Save a backup file before switching phones or clearing browser data. ‖ {1} Trainingseinträge. Speichere ein Backup, bevor du das Handy wechselst oder Browserdaten löschst. ‖ {1} entrées. Fais une sauvegarde avant de changer de téléphone ou d'effacer le navigateur. ‖ {1} registros. Guarda una copia antes de cambiar de móvil o borrar el navegador. ‖ {1} registos. Guarda uma cópia antes de trocar de telemóvel ou limpar o navegador. ‖ {1} 条训练记录。换手机或清除浏览器数据前请保存备份文件。 ‖ {1} سجلات تمرين. احفظ نسخة احتياطية قبل تغيير الهاتف أو مسح بيانات المتصفح. ‖ {1} अभ्यास रिकॉर्ड। फ़ोन बदलने या ब्राउज़र डेटा मिटाने से पहले बैकअप सहेजें।
+{1} gerakan ditandai sudah dikuasai, ‖ {1} exercises marked as mastered, ‖ {1} Übungen als gemeistert markiert, ‖ {1} exercices marqués comme maîtrisés, ‖ {1} ejercicios marcados como dominados, ‖ {1} exercícios marcados como dominados, ‖ 已将 {1} 个动作标记为掌握， ‖ تم تحديد {1} تمارين كمتقنة، ‖ {1} व्यायाम महारत के रूप में चिह्नित,
+{1} gerakan siap kamu latih sekarang. ‖ {1} exercises ready to train now. ‖ {1} Übungen jetzt trainierbar. ‖ {1} exercices prêts à travailler. ‖ {1} ejercicios listos para entrenar ya. ‖ {1} exercícios prontos a treinar. ‖ {1} 个动作现在可以练习。 ‖ {1} تمارين جاهزة للتمرين الآن. ‖ {1} व्यायाम अभी अभ्यास के लिए तैयार।
+{1} hari latihan ‖ {1} training days ‖ {1} Trainingstage ‖ {1} jours d'entraînement ‖ {1} días de entreno ‖ {1} dias de treino ‖ {1} 个训练日 ‖ {1} أيام تمرين ‖ {1} अभ्यास दिन
+{1} menit ‖ {1} min ‖ {1} Min. ‖ {1} min ‖ {1} min ‖ {1} min ‖ {1} 分钟 ‖ {1} دقيقة ‖ {1} मिनट
+{1} napas dalam → buang & tahan → tarik & tahan {2} dtk ‖ {1} deep breaths → exhale & hold → inhale & hold {2} s ‖ {1} tiefe Atemzüge → aus & halten → ein & {2} s halten ‖ {1} respirations profondes → expire et retiens → inspire et retiens {2} s ‖ {1} respiraciones profundas → exhala y aguanta → inhala y aguanta {2} s ‖ {1} respirações profundas → expira e segura → inspira e segura {2} s ‖ {1} 次深呼吸 → 呼气并屏住 → 吸气并屏住 {2} 秒 ‖ {1} أنفاس عميقة → ازفر واحبس → استنشق واحبس {2} ث ‖ {1} गहरी साँसें → छोड़ें और रोकें → लें और {2} से. रोकें
+{1} napas ▾ ‖ {1} breaths ▾ ‖ {1} Atemzüge ▾ ‖ {1} respirations ▾ ‖ {1} respiraciones ▾ ‖ {1} respirações ▾ ‖ {1} 次呼吸 ▾ ‖ {1} نفسًا ▾ ‖ {1} साँसें ▾
+{1} porsi = {2} centong ({3} g) ‖ {1} serving = {2} scoop(s) ({3} g) ‖ {1} Portion = {2} Kelle(n) ({3} g) ‖ {1} portion = {2} louche(s) ({3} g) ‖ {1} porción = {2} cucharón(es) ({3} g) ‖ {1} porção = {2} concha(s) ({3} g) ‖ {1} 份 = {2} 勺（{3} 克） ‖ {1} حصة = {2} مغرفة ({3} غ) ‖ {1} हिस्सा = {2} कलछी ({3} g)
+{1} putaran ‖ {1} rounds ‖ {1} Runden ‖ {1} tours ‖ {1} rondas ‖ {1} voltas ‖ {1} 轮 ‖ {1} دورات ‖ {1} चक्र
+{1} ronde ‖ {1} rounds ‖ {1} Runden ‖ {1} tours ‖ {1} rondas ‖ {1} rondas ‖ {1} 轮 ‖ {1} جولات ‖ {1} राउंड
+{1} set × {2} rep ‖ {1} sets × {2} reps ‖ {1} Sätze × {2} Wdh. ‖ {1} séries × {2} rép. ‖ {1} series × {2} reps ‖ {1} séries × {2} reps ‖ {1} 组 × {2} 次 ‖ {1} مجموعات × {2} تكرار ‖ {1} सेट × {2} रेप
+{1}. {s} ‖ {1}. {s} ‖ {1}. {s} ‖ {1}. {s} ‖ {1}. {s} ‖ {1}. {s} ‖ {1}. {s} ‖ {1}. {s} ‖ {1}. {s}
+{1} × {s} ‖ {1} × {s} ‖ {1} × {s} ‖ {1} × {s} ‖ {1} × {s} ‖ {1} × {s} ‖ {1} × {s} ‖ {1} × {s} ‖ {1} × {s}
+{1}½ × {s} ‖ {1}½ × {s} ‖ {1}½ × {s} ‖ {1}½ × {s} ‖ {1}½ × {s} ‖ {1}½ × {s} ‖ {1}½ × {s} ‖ {1}½ × {s} ‖ {1}½ × {s}
+{1} × {2} ‖ {1} × {2} ‖ {1} × {2} ‖ {1} × {2} ‖ {1} × {2} ‖ {1} × {2} ‖ {1} × {2} ‖ {1} × {2} ‖ {1} × {2}
+{1}× ‖ {1}× ‖ {1}× ‖ {1}× ‖ {1}× ‖ {1}× ‖ {1}× ‖ {1}× ‖ {1}×
+{1}s ‖ {1}s ‖ {1}s ‖ {1}s ‖ {1}s ‖ {1}s ‖ {1}秒 ‖ {1}ث ‖ {1}s
+Napas Power (gaya Wim Hof) ‖ Power Breathing (Wim Hof style) ‖ Power-Atmung (Wim-Hof-Stil) ‖ Respiration Power (style Wim Hof) ‖ Respiración Power (estilo Wim Hof) ‖ Respiração Power (estilo Wim Hof) ‖ 能量呼吸（Wim Hof 风格） ‖ تنفس القوة (أسلوب ويم هوف) ‖ पावर साँस (विम हॉफ शैली)
+Napas perut (diafragma) ‖ Belly breathing (diaphragm) ‖ Bauchatmung (Zwerchfell) ‖ Respiration abdominale (diaphragme) ‖ Respiración abdominal (diafragma) ‖ Respiração abdominal (diafragma) ‖ 腹式呼吸（横膈膜） ‖ التنفس البطني (الحجاب الحاجز) ‖ पेट से साँस (डायाफ्राम)
+Napas saat latihan calisthenics ‖ Breathing during calisthenics ‖ Atmung beim Calisthenics ‖ Respirer pendant la calisthénie ‖ Respirar durante la calistenia ‖ Respirar durante a calistenia ‖ 健身训练中的呼吸 ‖ التنفس أثناء تمارين الكاليستنكس ‖ कैलिस्थेनिक्स के दौरान साँस
+Lv {1} ‖ Lv {1} ‖ Lv {1} ‖ Niv. {1} ‖ Nv {1} ‖ Nv {1} ‖ {1} 级 ‖ مستوى {1} ‖ लेवल {1}
+← Sebelumnya ‖ ← Previous ‖ ← Zurück ‖ ← Précédent ‖ ← Anterior ‖ ← Anterior ‖ ← 上一个 ‖ ← السابق ‖ ← पिछला
+Makan siang ‖ Lunch ‖ Mittagessen ‖ Déjeuner ‖ Comida ‖ Almoço ‖ 午餐 ‖ الغداء ‖ दोपहर का खाना
+Makan malam ‖ Dinner ‖ Abendessen ‖ Dîner ‖ Cena ‖ Jantar ‖ 晚餐 ‖ العشاء ‖ रात का खाना
+Sarapan ‖ Breakfast ‖ Frühstück ‖ Petit-déjeuner ‖ Desayuno ‖ Pequeno-almoço ‖ 早餐 ‖ الفطور ‖ नाश्ता
+Camilan ‖ Snacks ‖ Snacks ‖ Collations ‖ Snacks ‖ Lanches ‖ 加餐 ‖ وجبات خفيفة ‖ स्नैक्स
+Seimbang ‖ Balanced ‖ Ausgewogen ‖ Équilibré ‖ Equilibrado ‖ Equilibrado ‖ 均衡 ‖ متوازن ‖ संतुलित
+Dorong ‖ Push ‖ Drücken ‖ Poussée ‖ Empuje ‖ Empurrar ‖ 推 ‖ الدفع ‖ पुश
+Tarik ‖ Pull ‖ Ziehen ‖ Tirage ‖ Tirón ‖ Puxar ‖ 拉 ‖ السحب ‖ पुल
+Skill ‖ Skill ‖ Skill ‖ Figures ‖ Habilidad ‖ Habilidade ‖ 技巧 ‖ المهارة ‖ स्किल
+Baca dulu sebelum Napas Power ‖ Read this before Power Breathing ‖ Vor der Power-Atmung lesen ‖ À lire avant la Respiration Power ‖ Lee esto antes de la Respiración Power ‖ Lê isto antes da Respiração Power ‖ 进行能量呼吸前请先阅读 ‖ اقرأ هذا قبل تنفس القوة ‖ पावर साँस से पहले पढ़ें
+Duduk/berbaring. Jangan di air, kamar mandi, atau saat mengemudi. ‖ Sit or lie down. Never in water, in the bathroom, or while driving. ‖ Sitzen/liegen. Nie im Wasser, im Bad oder beim Fahren. ‖ Assis ou allongé. Jamais dans l'eau, la salle de bain ou en conduisant. ‖ Sentado o tumbado. Nunca en el agua, el baño o conduciendo. ‖ Sentado ou deitado. Nunca na água, na casa de banho ou a conduzir. ‖ 坐着或躺着。切勿在水中、浴室或驾驶时进行。 ‖ اجلس أو استلقِ. لا تفعلها في الماء أو الحمّام أو أثناء القيادة. ‖ बैठें/लेटें। पानी में, बाथरूम में या गाड़ी चलाते समय कभी नहीं।
+Ronde {1} dari {2} ‖ Round {1} of {2} ‖ Runde {1} von {2} ‖ Tour {1} sur {2} ‖ Ronda {1} de {2} ‖ Ronda {1} de {2} ‖ 第 {1}/{2} 轮 ‖ الجولة {1} من {2} ‖ राउंड {1} / {2}
+Putaran {1} dari {2} ‖ Cycle {1} of {2} ‖ Durchgang {1} von {2} ‖ Cycle {1} sur {2} ‖ Ciclo {1} de {2} ‖ Ciclo {1} de {2} ‖ 第 {1}/{2} 组 ‖ الدورة {1} من {2} ‖ चक्र {1} / {2}
+Menu saran ‖ Suggested menu ‖ Menüvorschlag ‖ Menu suggéré ‖ Menú sugerido ‖ Menu sugerido ‖ 推荐菜单 ‖ القائمة المقترحة ‖ सुझाया मेनू
+Rekomendasi ‖ Recommended ‖ Empfohlen ‖ Recommandé ‖ Recomendado ‖ Recomendado ‖ 推荐 ‖ موصى به ‖ सुझाव
+Rekomendasi untuk ‖ Recommended for ‖ Empfohlen für ‖ Recommandé pour ‖ Recomendado para ‖ Recomendado para ‖ 推荐给 ‖ موصى به لـ ‖ इसके लिए सुझाव
+SARAN SEKARANG ‖ SUGGESTED NOW ‖ JETZT EMPFOHLEN ‖ CONSEILLÉ MAINTENANT ‖ SUGERIDO AHORA ‖ SUGERIDO AGORA ‖ 当前推荐 ‖ مقترح الآن ‖ अभी का सुझाव
+Simpan gambar ‖ Save image ‖ Bild speichern ‖ Enregistrer l'image ‖ Guardar imagen ‖ Guardar imagem ‖ 保存图片 ‖ حفظ الصورة ‖ तस्वीर सहेजें
+Buah ‖ Fruit ‖ Obst ‖ Fruits ‖ Fruta ‖ Fruta ‖ 水果 ‖ الفاكهة ‖ फल
+Lauk hewani ‖ Animal protein ‖ Tierisches Eiweiß ‖ Protéines animales ‖ Proteína animal ‖ Proteína animal ‖ 动物蛋白 ‖ بروتين حيواني ‖ पशु प्रोटीन
+Lauk nabati ‖ Plant protein ‖ Pflanzliches Eiweiß ‖ Protéines végétales ‖ Proteína vegetal ‖ Proteína vegetal ‖ 植物蛋白 ‖ بروتين نباتي ‖ वनस्पति प्रोटीन
+Makanan pokok ‖ Staples ‖ Grundnahrung ‖ Féculents ‖ Básicos ‖ Hidratos base ‖ 主食 ‖ الأطعمة الأساسية ‖ मुख्य आहार
+Makanan jadi ‖ Ready meals ‖ Fertiggerichte ‖ Plats préparés ‖ Platos preparados ‖ Pratos feitos ‖ 熟食 ‖ وجبات جاهزة ‖ तैयार भोजन
+Minuman ‖ Drinks ‖ Getränke ‖ Boissons ‖ Bebidas ‖ Bebidas ‖ 饮品 ‖ المشروبات ‖ पेय
+Sayur ‖ Vegetables ‖ Gemüse ‖ Légumes ‖ Verduras ‖ Legumes ‖ 蔬菜 ‖ الخضار ‖ सब्ज़ी
+Biasa ‖ Normal ‖ Normal ‖ Normal ‖ Normal ‖ Normal ‖ 普通 ‖ عادي ‖ सामान्य
+Hemat ‖ Budget ‖ Sparsam ‖ Économique ‖ Económico ‖ Económico ‖ 省钱 ‖ اقتصادي ‖ किफ़ायती
+Air minum ‖ Water ‖ Wasser ‖ Eau ‖ Agua ‖ Água ‖ 饮水 ‖ ماء الشرب ‖ पीने का पानी
+Catatan ‖ Notes ‖ Notizen ‖ Notes ‖ Notas ‖ Notas ‖ 备注 ‖ ملاحظات ‖ नोट्स
+Selamat datang di Antigravitas.id! ‖ Welcome to Antigravitas.id! ‖ Willkommen bei Antigravitas.id! ‖ Bienvenue sur Antigravitas.id ! ‖ ¡Bienvenido a Antigravitas.id! ‖ Bem-vindo ao Antigravitas.id! ‖ 欢迎使用 Antigravitas.id！ ‖ مرحبًا بك في Antigravitas.id! ‖ Antigravitas.id में आपका स्वागत है!
+Tutorial: inhale & exhale yang benar ‖ Tutorial: proper inhale & exhale ‖ Tutorial: richtig ein- & ausatmen ‖ Tutoriel : bien inspirer et expirer ‖ Tutorial: inhalar y exhalar bien ‖ Tutorial: inspirar e expirar corretamente ‖ 教程：正确的吸气与呼气 ‖ شرح: الشهيق والزفير الصحيحان ‖ ट्यूटोरियल: सही तरीके से साँस लेना और छोड़ना
+Bagikan ‖ Share ‖ Teilen ‖ Partager ‖ Compartir ‖ Partilhar ‖ 分享 ‖ مشاركة ‖ शेयर करें
+Bagikan progres sebagai gambar ‖ Share progress as an image ‖ Fortschritt als Bild teilen ‖ Partager la progression en image ‖ Compartir progreso como imagen ‖ Partilhar progresso como imagem ‖ 以图片分享进度 ‖ شارك التقدم كصورة ‖ प्रगति तस्वीर के रूप में शेयर करें
+Acak ‖ Shuffle ‖ Mischen ‖ Mélanger ‖ Mezclar ‖ Baralhar ‖ 随机 ‖ عشوائي ‖ शफ़ल
+Ganti ‖ Swap ‖ Tauschen ‖ Changer ‖ Cambiar ‖ Trocar ‖ 替换 ‖ استبدال ‖ बदलें
+hari beruntun ‖ day streak ‖ Tage am Stück ‖ jours d'affilée ‖ días seguidos ‖ dias seguidos ‖ 连续天数 ‖ أيام متتالية ‖ दिन लगातार
+streak hari ‖ day streak ‖ Tage-Serie ‖ jours de série ‖ días de racha ‖ dias de sequência ‖ 连续天数 ‖ أيام السلسلة ‖ दिन की लय
+Terakhir ‖ Recent ‖ Zuletzt ‖ Récents ‖ Recientes ‖ Recentes ‖ 最近 ‖ الأخيرة ‖ हाल के
+Lencana baru: ‖ New badge: ‖ Neues Abzeichen: ‖ Nouveau badge : ‖ Nueva insignia: ‖ Novo emblema: ‖ 新徽章： ‖ شارة جديدة: ‖ नया बैज:
+Bercabang ‖ Branching Out ‖ Verzweigt ‖ Ramifié ‖ Ramificado ‖ Ramificado ‖ 开枝散叶 ‖ متفرّع ‖ शाखाएँ

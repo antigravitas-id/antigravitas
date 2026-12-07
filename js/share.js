@@ -22,6 +22,9 @@
     const W = 1080, H = 1350, cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d"), s = stats();
+    const rawFill = ctx.fillText.bind(ctx);
+    ctx.fillText = (txt, x, y) => rawFill(App.t(String(txt)), x, y);   // teks kartu ikut bahasa
+    if (window.AGI18N && AGI18N.rtl) ctx.direction = "ltr";
     const name = (App.Cloud && App.Cloud.user && App.Cloud.displayName()) || S().state.profile.username || "Atlet Antigravitas";
     const F = (w, px) => `${w} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
 

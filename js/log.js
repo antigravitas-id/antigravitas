@@ -104,7 +104,7 @@
       const fullUnit = ex.tipe === "tahan" ? "detik" : "repetisi";
       const data = logs.slice(0, 20).reverse().map(l => {
         const [y, m, d] = l.date.split("-").map(Number);
-        return { label: new Date(y, m - 1, d).toLocaleDateString("id-ID", { day: "numeric", month: "short" }), value: l.value, sets: l.sets, date: l.date };
+        return { label: new Date(y, m - 1, d).toLocaleDateString(App.locale, { day: "numeric", month: "short" }), value: l.value, sets: l.sets, date: l.date };
       });
       App.Charts.line(chartEl, data, {
         title: `Perkembangan ${fullUnit} per set`,

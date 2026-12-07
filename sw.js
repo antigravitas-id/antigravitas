@@ -4,7 +4,7 @@
  * Video YouTube tidak di-cache (tetap butuh internet).
  * Naikkan angka VERSION kalau ingin memaksa cache lama dibersihkan.
  */
-const VERSION = "v4";
+const VERSION = "v5";
 const CACHE = "antigravitas-" + VERSION;
 const SHELL = [
   "./", "./index.html", "./manifest.json", "./css/style.css",
@@ -13,6 +13,8 @@ const SHELL = [
   "./js/progress.js", "./js/assessment.js", "./js/settings.js", "./js/app.js",
   "./js/charts.js", "./js/badges.js", "./js/workout.js", "./js/share.js", "./js/reminder.js",
   "./data/foods.js", "./js/nutrition.js", "./js/breath.js",
+  "./js/i18n.js", "./js/i18n-content.js", "./lang/content-en.js",
+  "./lang/en.js", "./lang/de.js", "./lang/fr.js", "./lang/es.js", "./lang/pt.js", "./lang/zh.js", "./lang/ar.js", "./lang/hi.js",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png"
 ];
 
@@ -67,8 +69,8 @@ self.addEventListener("periodicsync", e => {
     const c = await caches.open("ag-prefs"), shown = await c.match("shown");
     if (shown && (await shown.text()) === todayKey()) return;
     await c.put("shown", new Response(todayKey()));
-    await self.registration.showNotification("Waktunya latihan 💪", {
-      body: "Latihan harianmu sudah menunggu. Jaga streak-mu!", icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "ag-reminder"
+    await self.registration.showNotification(p.title || "Waktunya latihan 💪", {
+      body: p.body || "Latihan harianmu sudah menunggu. Jaga streak-mu!", icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "ag-reminder"
     });
   })());
 });

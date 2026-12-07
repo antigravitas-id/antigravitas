@@ -178,6 +178,16 @@ Catatan:
 - **Napas** (tab Latihan → Napas): tutorial inhale/exhale, Box Breathing, 4-7-8, Napas Pemulihan, dan Napas Power (gaya metode Wim Hof) dengan animasi, suara, getar, dan pencatat rekor tahan napas. Napas Power selalu menampilkan peringatan keamanan sebelum pertama kali dipakai.
 - **Timer** melayang di bawah halaman Pohon, detail gerakan, dan Latihan (tidak pindah tab). Ketuk bar untuk panel lengkap: Istirahat, Tahan, Interval (Tabata dll.), Stopwatch, dengan rekomendasi waktu per gerakan. Bunyi: peluit saat mulai/berhenti, ding-dong di 10 detik terakhir, bip 3-2-1. Istirahat "Otomatis" (Pengaturan) memakai 60–180 dtk sesuai level gerakan.
 
+## Bahasa (multi-bahasa)
+
+Tersedia: Indonesia, English, Deutsch, Français, Español, Português, 中文, العربية (kanan-ke-kiri), हिन्दी.
+Bahasa dipilih otomatis sesuai bahasa HP, atau ganti di **Atur → Bahasa**.
+
+- Teks aplikasi tetap ditulis dalam Bahasa Indonesia; `js/i18n.js` menerjemahkannya otomatis memakai kamus di `lang/`.
+- **Mengubah terjemahan:** edit `lang/src/*.txt` (satu baris = `teks Indonesia ‖ en ‖ de ‖ fr ‖ es ‖ pt ‖ zh ‖ ar ‖ hi`; angka ditulis `{1}`, `{2}`…, bagian bebas `{s}`), lalu jalankan `node tools/build-lang.js`.
+- **Deskripsi gerakan & nama makanan** diterjemahkan ke bahasa Inggris (`lang/src/content-*.js`). Bahasa lain selain Indonesia memakai versi Inggris ini.
+- Gerakan/makanan baru yang belum ada terjemahannya tetap tampil dalam Bahasa Indonesia.
+
 ## Mencoba di komputer
 
 Cukup buka `index.html` di browser. Untuk mencoba fitur PWA/offline, jalankan server lokal:

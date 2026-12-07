@@ -5,7 +5,7 @@
     version: 1,
     mastered: {},          // { idGerakan: "YYYY-MM-DD" }
     logs: {},              // { idGerakan: [ {id, date, sets, value, note} ] }
-    settings: { restSec: 0, sound: true, vibrate: true, theme: "dark", reminder: { on: false, time: "17:00" } },
+    settings: { restSec: 0, sound: true, vibrate: true, theme: "dark", lang: "", reminder: { on: false, time: "17:00" } },
     assessmentDone: false,
     lastCategory: "push",
     profile: { username: "" },
@@ -167,6 +167,8 @@
   };
 
   window.App = window.App || {};
+  App.locale = (window.AGI18N && AGI18N.locale) || "id-ID";
+  App.t = s => (window.AGI18N ? AGI18N.t(s) : s);
   App.Store = Store;
 
   /* ---------- utilitas UI ---------- */
@@ -175,7 +177,7 @@
   App.unit = ex => (ex.tipe === "tahan" ? "detik" : "repetisi");
   App.fmtDate = key => {
     const [y, m, d] = key.split("-").map(Number);
-    return new Date(y, m - 1, d).toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    return new Date(y, m - 1, d).toLocaleDateString(App.locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
   };
 
   let toastTimer;

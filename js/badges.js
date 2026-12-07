@@ -83,7 +83,7 @@
     });
     if (fresh.length) {
       S().save(true);
-      if (!quiet) App.toast(`🏅 Lencana baru: ${fresh.map(b => b.nama).join(", ")}`);
+      if (!quiet) App.toast(`🏅 ${App.t("Lencana baru:")} ${fresh.map(b => App.t(b.nama)).join(", ")}`);
     }
     return fresh;
   }

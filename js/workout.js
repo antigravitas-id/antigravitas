@@ -212,7 +212,7 @@
       <div class="hero wo-hero">
         <div style="flex:1">
           <h2>Latihan hari ini</h2>
-          <p>${new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" })} · ± ${minutes} menit</p>
+          <p>${new Date().toLocaleDateString(App.locale, { weekday: "long", day: "numeric", month: "long" })} · ± ${minutes} menit</p>
           <div class="bar" style="margin-top:10px"><i style="width:${pr.total ? (pr.done / pr.total) * 100 : 0}%;background:var(--accent)"></i></div>
           <p class="small" style="margin-top:6px">${pr.done} dari ${pr.total} gerakan selesai</p>
         </div>
@@ -266,7 +266,7 @@
         const alt = recommend({ seed: Date.now() % 1000, exclude: t.items.map(x => x.ex) }).find(x => x.phase === "main");
         if (!alt) { App.toast("Tidak ada gerakan pengganti"); return; }
         t.items[i] = alt; S().save(true); render(view);
-        App.toast("Diganti dengan " + S().byId[alt.ex].nama);
+        App.toast(App.t("Diganti dengan") + " " + S().byId[alt.ex].nama);
       };
     });
   }
@@ -369,7 +369,7 @@
         list.querySelectorAll("[data-id]").forEach(b => b.onclick = () => {
           const ex = S().byId[b.dataset.id], pv = planValue(ex);
           w.custom.push({ ex: ex.id, sets: pv.sets, value: pv.value }); S().save();
-          App.toast("Ditambahkan: " + ex.nama); draw(); renderEditor(view);
+          App.toast(App.t("Ditambahkan:") + " " + ex.nama); draw(); renderEditor(view);
         });
       };
       q.oninput = draw; draw();

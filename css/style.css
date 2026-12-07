@@ -663,3 +663,16 @@ body.has-dock .action-bar { bottom: calc(var(--nav-h) + var(--safe-b) + 66px); }
 .t-step div { display: flex; align-items: center; gap: 10px; }
 .t-step b { min-width: 52px; text-align: center; font-size: 18px; font-variant-numeric: tabular-nums; }
 .t-step button { width: 44px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-size: 20px; font-weight: 800; cursor: pointer; }
+
+/* ===== Bahasa kanan-ke-kiri (Arab) ===== */
+[dir="rtl"] .brand { padding-left: 0; padding-right: 6px; }
+[dir="rtl"] .opt, [dir="rtl"] .pick, [dir="rtl"] .tip-it, [dir="rtl"] .t-rec, [dir="rtl"] .td-main { text-align: right; }
+[dir="rtl"] .tut ol, [dir="rtl"] .tut ul, [dir="rtl"] .warn-list { padding-left: 0; padding-right: 20px; }
+[dir="rtl"] .list li::before { left: auto; right: 2px; }
+[dir="rtl"] .search-box svg { left: auto; right: 14px; }
+[dir="rtl"] .search-box .input { padding-left: 14px; padding-right: 44px; }
+[dir="rtl"] .tag-best { margin-left: 0; margin-right: 6px; }
+[dir="rtl"] #backBtn svg { transform: scaleX(-1); }
+/* pohon skill & grafik tetap kiri-ke-kanan */
+[dir="rtl"] .tree-scroll, [dir="rtl"] .tree, [dir="rtl"] svg, [dir="rtl"] canvas, [dir="rtl"] .td-time, [dir="rtl"] .switch { direction: ltr; }
+[dir="rtl"] p, [dir="rtl"] li, [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 { unicode-bidi: plaintext; }
