@@ -28,6 +28,11 @@
     <div class="timer-chip" id="timerChip" hidden></div>
   </header>
 
+  <nav class="subtabs" id="subtabs" aria-label="Bagian latihan" hidden>
+    <a href="#/latihan" data-sub="latihan">🏋️ Latihan</a>
+    <a href="#/napas" data-sub="napas">🫁 Napas</a>
+    <a href="#/timer" data-sub="timer">⏱️ Timer</a>
+  </nav>
   <main id="view" tabindex="-1"></main>
 
   <nav class="bottom-nav" aria-label="Navigasi utama">
@@ -39,13 +44,13 @@
       <svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
       <span>Latihan</span>
     </a>
+    <a href="#/makan" data-nav="makan">
+      <svg viewBox="0 0 24 24"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0zM8 20.5h8M9 3.5c-1 1.2 1 2.3 0 3.5M13 3.5c-1 1.2 1 2.3 0 3.5M17 3.5c-1 1.2 1 2.3 0 3.5"/></svg>
+      <span>Makan</span>
+    </a>
     <a href="#/progres" data-nav="progres">
       <svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-5"/></svg>
       <span>Progres</span>
-    </a>
-    <a href="#/timer" data-nav="timer">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M10 2.5h4"/></svg>
-      <span>Timer</span>
     </a>
     <a href="#/pengaturan" data-nav="pengaturan">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
@@ -64,6 +69,7 @@
 
   <!-- Data gerakan: edit file ini untuk menambah gerakan -->
   <script src="data/exercises.js"></script>
+  <script src="data/foods.js"></script>
   <script src="data/firebase-config.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/cloud.js"></script>
@@ -79,6 +85,8 @@
   <script src="js/workout.js"></script>
   <script src="js/share.js"></script>
   <script src="js/reminder.js"></script>
+  <script src="js/nutrition.js"></script>
+  <script src="js/breath.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

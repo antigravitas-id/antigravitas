@@ -18,7 +18,20 @@
       today: null,         // rencana hari ini
       completed: []        // tanggal latihan harian yang selesai
     },
-    badges: {}             // { idLencana: "YYYY-MM-DD" }
+    badges: {},            // { idLencana: "YYYY-MM-DD" }
+    nutrition: {           // fitur Makan
+      profile: null,       // { sex, age, height, weight, activity, goal }
+      budget: "hemat",
+      days: {},            // { "YYYY-MM-DD": { items: [{id, food, qty, meal}], water } }
+      custom: [],          // makanan buatan sendiri
+      deleted: [],         // id item yang dihapus (untuk sinkron)
+      menu: null           // saran menu yang sedang tampil
+    },
+    breath: {              // latihan napas
+      safetyOk: false,
+      prefs: { box: 6, r478: 4, pulih: 9, powerRounds: 3, powerBreaths: 30 },
+      sessions: []         // [{id, date, mode, dur, rounds:[detik tahan]}]
+    }
   });
   function normalize(o) {
     const s = Object.assign(DEFAULT(), o || {});
@@ -33,6 +46,13 @@
     if (!Array.isArray(s.workout.custom)) s.workout.custom = [];
     if (!Array.isArray(s.workout.completed)) s.workout.completed = [];
     if (!s.badges || typeof s.badges !== "object") s.badges = {};
+    const D = DEFAULT();
+    s.nutrition = Object.assign(D.nutrition, s.nutrition || {});
+    if (!s.nutrition.days || typeof s.nutrition.days !== "object") s.nutrition.days = {};
+    ["custom", "deleted"].forEach(k => { if (!Array.isArray(s.nutrition[k])) s.nutrition[k] = []; });
+    s.breath = Object.assign(D.breath, s.breath || {});
+    s.breath.prefs = Object.assign(DEFAULT().breath.prefs, s.breath.prefs || {});
+    if (!Array.isArray(s.breath.sessions)) s.breath.sessions = [];
     return s;
   }
 

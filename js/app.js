@@ -4,13 +4,16 @@
   const titleEl = document.getElementById("pageTitle");
   const brandEl = document.getElementById("brand");
   const backBtn = document.getElementById("backBtn");
+  const subEl = document.getElementById("subtabs");
 
   const ROUTES = {
     pohon:      { nav: "pohon",      title: "",            render: (v, p) => App.Tree.render(v, p) },
     gerakan:    { nav: "pohon",      title: "Detail",      back: true, render: (v, p) => App.Detail.render(v, p) },
-    latihan:    { nav: "latihan",    title: "Latihan",     back: p => p[0] === "susun", render: (v, p) => App.Workout.render(v, p) },
+    latihan:    { nav: "latihan",    title: "Latihan",     sub: "latihan", back: p => p[0] === "susun", render: (v, p) => App.Workout.render(v, p) },
     progres:    { nav: "progres",    title: "Progres",     render: v => App.Progress.render(v) },
-    timer:      { nav: "timer",      title: "Timer",       render: v => App.Timer.render(v) },
+    timer:      { nav: "latihan",    title: "Timer",       sub: "timer", render: v => App.Timer.render(v) },
+    napas:      { nav: "latihan",    title: "Napas",       sub: "napas", back: p => !!p[0], render: (v, p) => App.Breath.render(v, p) },
+    makan:      { nav: "makan",      title: "Makan",       back: p => p[0] === "profil", render: (v, p) => App.Nutrition.render(v, p) },
     pengaturan: { nav: "pengaturan", title: "Pengaturan",  render: v => App.Settings.render(v) },
     tes:        { nav: "",           title: "Tes Level Awal", back: true, render: v => App.Assessment.render(v) }
   };
@@ -25,6 +28,7 @@
     const r = ROUTES[name];
 
     if (name !== "tes" && lastRoute === "tes") App.Assessment.reset();
+    if (lastRoute === "napas" && !App._rerendering) App.Breath.stop();
     const keepScroll = lastRoute === name && name === "gerakan" && App._rerendering;
     lastRoute = name;
 
@@ -36,6 +40,9 @@
 
     const y = window.scrollY;
     r.render(view, parts.slice(1));
+    // sub-tab Latihan | Napas | Timer (hanya di halaman utama masing-masing)
+    subEl.hidden = !(r.sub && !parts[1]);
+    subEl.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.sub === r.sub));
     window.scrollTo(0, keepScroll ? y : 0);
     App.Timer.updateChip();
   }
@@ -79,6 +86,7 @@
     window.AGTheme.apply(App.Store.state.settings.theme);
     if (!document.getElementById("sheet").hidden) return;
     if (location.hash.startsWith("#/tes") && App.Store.state.assessmentDone) { location.hash = "#/pohon"; return; }
+    if (App.Breath.active()) return;   // jangan ganggu sesi napas yang sedang jalan
     if (!location.hash.startsWith("#/tes")) App.rerender();
   });
   App.Cloud.init();

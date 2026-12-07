@@ -62,11 +62,38 @@
     // lencana: gabungkan, simpan tanggal paling awal
     out.badges = Object.assign({}, r.badges || {});
     Object.entries(local.badges || {}).forEach(([k, d]) => { if (!out.badges[k] || d < out.badges[k]) out.badges[k] = d; });
+    // makan: item digabung (kecuali yang dihapus), air minum ambil terbanyak
+    const ln = local.nutrition || {}, rn = r.nutrition || {};
+    const ndead = new Set([...(ln.deleted || []), ...(rn.deleted || [])]);
+    const days = {};
+    [ln.days, rn.days].forEach(src => Object.entries(src || {}).forEach(([k, d]) => {
+      const o = days[k] = days[k] || { items: [], water: 0 };
+      (d.items || []).forEach(it => { if (!ndead.has(it.id) && !o.items.some(x => x.id === it.id)) o.items.push(it); });
+      o.water = Math.max(o.water, d.water || 0);
+    }));
+    Object.keys(days).sort().slice(0, -400).forEach(k => delete days[k]);
+    const custom = (ln.custom || []).slice();
+    (rn.custom || []).forEach(f => { if (!custom.some(x => x.id === f.id)) custom.push(f); });
+    const nNewer = same ? (useRemote ? rn : ln) : (rn.profile ? rn : ln);
+    out.nutrition = Object.assign({}, ln, {
+      profile: nNewer.profile || ln.profile || rn.profile || null, budget: nNewer.budget || ln.budget || "hemat",
+      days, custom, deleted: [...ndead].slice(-3000), menu: ln.menu || null
+    });
+    // napas: sesi digabung
+    const lb = local.breath || {}, rb = r.breath || {};
+    const sessions = (lb.sessions || []).slice();
+    (rb.sessions || []).forEach(x => { if (!sessions.some(y => y.id === x.id)) sessions.push(x); });
+    sessions.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    out.breath = Object.assign({}, lb, {
+      safetyOk: !!(lb.safetyOk || rb.safetyOk),
+      prefs: (same && useRemote ? rb.prefs : lb.prefs) || lb.prefs || rb.prefs,
+      sessions: sessions.slice(-500)
+    });
     out.meta = { uid, updatedAt: Math.max(lT, rT) };
     return out;
   }
   C.merge = merge;
-  const sig = s => JSON.stringify([s.mastered, s.logs, s.settings, s.profile, s.assessmentDone, s.deletedLogs, s.workout, s.badges]);
+  const sig = s => JSON.stringify([s.mastered, s.logs, s.settings, s.profile, s.assessmentDone, s.deletedLogs, s.workout, s.badges, s.nutrition && s.nutrition.days, s.nutrition && s.nutrition.profile, s.breath && s.breath.sessions]);
 
   /* ---------- kirim / ambil ---------- */
   let timer = null, pushing = false, again = false;

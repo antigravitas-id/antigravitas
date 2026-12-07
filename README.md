@@ -169,6 +169,15 @@ Catatan:
 - **Pengingat** (Pengaturan → Pengingat): notifikasi harian. Di Android paling andal kalau aplikasi di-*install* ke layar utama; browser bisa menunda notifikasi.
 - **Bagikan progres**: tombol di halaman Progres membuat gambar 1080×1350 untuk Story/WA.
 
+## Makan & latihan napas
+
+- **Makan** (tab Makan): isi profil (berat, tinggi, umur, aktivitas, tujuan) → target kalori, protein, karbo, lemak, dan air minum dihitung dengan rumus Mifflin-St Jeor. Catat makan per Sarapan/Siang/Malam/Camilan, tambah gelas air, lihat grafik kalori 7 hari.
+  - **Saran sekarang**: makanan yang cocok untuk menutup sisa protein/kalori hari ini.
+  - **Menu saran**: menu sehari (pilihan *Hemat* / *Biasa*) yang porsinya disesuaikan ke targetmu; tiap item bisa diganti, lalu dicatat sekali ketuk.
+  - Daftar makanan ada di `data/foods.js` (nilai gizi = perkiraan per porsi umum). Tambah makanan baru dengan menyalin satu baris. Pengguna juga bisa membuat "makanan sendiri" dari aplikasi.
+- **Napas** (tab Latihan → Napas): tutorial inhale/exhale, Box Breathing, 4-7-8, Napas Pemulihan, dan Napas Power (gaya metode Wim Hof) dengan animasi, suara, getar, dan pencatat rekor tahan napas. Napas Power selalu menampilkan peringatan keamanan sebelum pertama kali dipakai.
+- **Timer** sekarang ada di tab Latihan → Timer (chip timer di atas layar tetap bisa diketuk).
+
 ## Mencoba di komputer
 
 Cukup buka `index.html` di browser. Untuk mencoba fitur PWA/offline, jalankan server lokal:

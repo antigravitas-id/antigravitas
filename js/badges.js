@@ -17,6 +17,18 @@
     });
     return best;
   }
+  const foodDays = st => Object.values(st.nutrition.days).filter(d => d.items && d.items.length).length;
+  function proteinHit(st) {
+    if (!App.Nutrition) return 0;
+    const t = App.Nutrition.targets();
+    if (!t) return 0;
+    return Object.values(st.nutrition.days).some(d => App.Nutrition.totals(d.items || []).p >= t.p) ? 1 : 0;
+  }
+  function waterHit(st) {
+    const t = App.Nutrition && App.Nutrition.targets();
+    const need = t ? t.water : 8;
+    return Object.values(st.nutrition.days).some(d => (d.water || 0) >= need) ? 1 : 0;
+  }
   const has = id => st => [st.mastered[id] ? 1 : 0, 1];
 
   /* Setiap lencana: progress(state) -> [nilai, target] */
@@ -40,7 +52,15 @@
     { id: "front-lever", ikon: "➖", nama: "Melayang", desc: "Kuasai Front Lever", progress: has("front-lever") },
     { id: "human-flag", ikon: "🚩", nama: "Bendera Manusia", desc: "Kuasai Human Flag", progress: has("human-flag") },
     { id: "planche", ikon: "🛫", nama: "Antigravitas", desc: "Kuasai Full Planche", progress: has("full-planche") },
-    { id: "one-arm", ikon: "☝️", nama: "Satu Lengan", desc: "Kuasai One Arm Pull Up", progress: has("one-arm-pull-up") }
+    { id: "one-arm", ikon: "☝️", nama: "Satu Lengan", desc: "Kuasai One Arm Pull Up", progress: has("one-arm-pull-up") },
+    { id: "makan-1", ikon: "🍽️", nama: "Mulai Mencatat Makan", desc: "Catat makanan pertamamu", progress: st => [foodDays(st), 1] },
+    { id: "makan-7", ikon: "🥗", nama: "Seminggu Makan Teratur", desc: "Catat makan di 7 hari berbeda", progress: st => [foodDays(st), 7] },
+    { id: "protein", ikon: "🥚", nama: "Protein Tercapai", desc: "Capai target protein harian (isi profil Makan)", progress: st => [proteinHit(st), 1] },
+    { id: "air", ikon: "💧", nama: "Cukup Minum", desc: "Capai target air minum dalam sehari", progress: st => [waterHit(st), 1] },
+    { id: "napas-1", ikon: "🫁", nama: "Tarik Napas", desc: "Selesaikan 1 sesi latihan napas", progress: st => [st.breath.sessions.length, 1] },
+    { id: "napas-20", ikon: "🧘", nama: "Napas Teratur", desc: "20 sesi latihan napas", progress: st => [st.breath.sessions.length, 20] },
+    { id: "tahan-60", ikon: "⏱️", nama: "Satu Menit", desc: "Tahan napas 1 menit di Napas Power", progress: () => [App.Breath ? App.Breath.bestRetention() : 0, 60] },
+    { id: "tahan-120", ikon: "🐋", nama: "Paus", desc: "Tahan napas 2 menit di Napas Power", progress: () => [App.Breath ? App.Breath.bestRetention() : 0, 120] }
   ].concat(window.CATEGORIES.map(c => ({
     id: "cat-" + c.id, ikon: c.ikon, nama: "Tuntas " + c.nama, desc: "Kuasai semua gerakan " + c.nama, progress: st => catDone(st, c.id)
   })));
