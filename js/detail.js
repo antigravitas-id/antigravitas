@@ -61,8 +61,8 @@
       <div class="section">
         <h3 class="section-title">Timer cepat</h3>
         <div class="quick-timer">
-          <button class="btn" data-rest>⏱ Istirahat ${S().state.settings.restSec}s</button>
-          <button class="btn" data-stopwatch>${isHold ? "⏲ Stopwatch tahan" : "⏲ Stopwatch"}</button>
+          <button class="btn" data-rest>⏱ Istirahat ${App.Timer.restFor(ex)}s</button>
+          <button class="btn" data-stopwatch>${isHold ? `⏲ Tahan ${App.Timer.workRec(ex).sec}s` : "⏲ Stopwatch"}</button>
         </div>
       </div>
 
@@ -124,8 +124,11 @@
       if (navigator.vibrate && S().state.settings.vibrate) navigator.vibrate(60);
       App.rerender();
     };
-    view.querySelector("[data-rest]").onclick = () => { App.Timer.startRest(S().state.settings.restSec); location.hash = "#/timer"; };
-    view.querySelector("[data-stopwatch]").onclick = () => { App.Timer.openStopwatch(); location.hash = "#/timer"; };
+    view.querySelector("[data-rest]").onclick = () => { App.Timer.startRest(App.Timer.restFor(ex), "Istirahat"); App.Timer.openPanel("rest"); };
+    view.querySelector("[data-stopwatch]").onclick = () => {
+      if (isHold) { App.Timer.startWork(App.Timer.workRec(ex).sec, "Tahan " + ex.nama); App.Timer.openPanel("work"); }
+      else App.Timer.openStopwatch();
+    };
 
     App.Log.renderHistory(view.querySelector("#history"), ex);
   }

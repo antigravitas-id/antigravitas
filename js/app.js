@@ -11,7 +11,7 @@
     gerakan:    { nav: "pohon",      title: "Detail",      back: true, render: (v, p) => App.Detail.render(v, p) },
     latihan:    { nav: "latihan",    title: "Latihan",     sub: "latihan", back: p => p[0] === "susun", render: (v, p) => App.Workout.render(v, p) },
     progres:    { nav: "progres",    title: "Progres",     render: v => App.Progress.render(v) },
-    timer:      { nav: "latihan",    title: "Timer",       sub: "timer", render: v => App.Timer.render(v) },
+    timer:      { nav: "latihan",    title: "Latihan",     render: () => { location.replace("#/latihan"); setTimeout(() => App.Timer.openPanel(), 50); } },
     napas:      { nav: "latihan",    title: "Napas",       sub: "napas", back: p => !!p[0], render: (v, p) => App.Breath.render(v, p) },
     makan:      { nav: "makan",      title: "Makan",       back: p => p[0] === "profil", render: (v, p) => App.Nutrition.render(v, p) },
     pengaturan: { nav: "pengaturan", title: "Pengaturan",  render: v => App.Settings.render(v) },
@@ -53,7 +53,6 @@
     if (App._navCount > 0) history.back();
     else location.hash = "#/pohon";
   };
-  document.getElementById("timerChip").onclick = () => { location.hash = "#/timer"; };
 
   // Bottom sheet: tutup dengan ketuk latar / pegangan / tombol kembali Android
   document.querySelectorAll("#sheet [data-close]").forEach(el => el.onclick = () => App.sheet.close());

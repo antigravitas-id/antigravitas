@@ -73,16 +73,17 @@
         <h3 class="section-title">Timer</h3>
         <div class="card" style="padding-top:4px;padding-bottom:4px">
           <div class="set-row">
-            <div class="lbl"><b>Bunyi</b><small>Beep saat istirahat selesai</small></div>
+            <div class="lbl"><b>Bunyi</b><small>Peluit mulai/berhenti, ding-dong 10 detik terakhir, bip 3-2-1</small></div>
             <label class="switch"><input type="checkbox" data-set="sound" ${st.sound ? "checked" : ""}><span></span></label>
           </div>
           <div class="set-row">
-            <div class="lbl"><b>Getar</b><small>HP bergetar saat istirahat selesai</small></div>
+            <div class="lbl"><b>Getar</b><small>HP bergetar saat mulai, 10 detik terakhir, dan selesai</small></div>
             <label class="switch"><input type="checkbox" data-set="vibrate" ${st.vibrate ? "checked" : ""}><span></span></label>
           </div>
           <div class="set-row">
-            <div class="lbl"><b>Istirahat default</b><small>Detik antar set</small></div>
+            <div class="lbl"><b>Istirahat antar set</b><small>Otomatis = sesuai level gerakan (60–180 dtk)</small></div>
             <select class="input" id="restSel" style="width:auto;min-width:110px">
+              <option value="0" ${!st.restSec ? "selected" : ""}>✨ Otomatis</option>
               ${[30, 45, 60, 90, 120, 150, 180, 240].map(s => `<option value="${s}" ${s === st.restSec ? "selected" : ""}>${s} detik</option>`).join("")}
             </select>
           </div>

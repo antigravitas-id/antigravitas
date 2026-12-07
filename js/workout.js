@@ -154,8 +154,9 @@
       S().addLog(item.ex, { date: S().today(), sets: item.sets, value: item.value, note: "Latihan harian" });
       App.toast(`✅ ${ex.nama} tercatat`);
     } else if (item.done[idx] && !finished) {
-      App.Timer.startRest(S().state.settings.restSec);
-      App.toast(`Istirahat ${S().state.settings.restSec} detik`);
+      const rs = App.Timer.restFor(ex);
+      App.Timer.startRest(rs, "Istirahat · " + ex.nama);
+      App.toast(`Istirahat ${rs} detik`);
     }
     const t = S().state.workout.today;
     const pr = progressOf(t);
@@ -197,7 +198,7 @@
     const w = S().state.workout;
     const t = ensureToday();
     const pr = progressOf(t);
-    const minutes = Math.max(5, Math.round(t.items.reduce((s, it) => s + it.sets * (40 + S().state.settings.restSec), 0) / 60));
+    const minutes = Math.max(5, Math.round(t.items.reduce((s, it) => s + it.sets * (40 + (S().state.settings.restSec || 90)), 0) / 60));
     const focus = FOCUS.find(f => f.id === w.prefs.focus) || FOCUS[0];
 
     let list = "";

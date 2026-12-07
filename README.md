@@ -176,7 +176,7 @@ Catatan:
   - **Menu saran**: menu sehari (pilihan *Hemat* / *Biasa*) yang porsinya disesuaikan ke targetmu; tiap item bisa diganti, lalu dicatat sekali ketuk.
   - Daftar makanan ada di `data/foods.js` (nilai gizi = perkiraan per porsi umum). Tambah makanan baru dengan menyalin satu baris. Pengguna juga bisa membuat "makanan sendiri" dari aplikasi.
 - **Napas** (tab Latihan → Napas): tutorial inhale/exhale, Box Breathing, 4-7-8, Napas Pemulihan, dan Napas Power (gaya metode Wim Hof) dengan animasi, suara, getar, dan pencatat rekor tahan napas. Napas Power selalu menampilkan peringatan keamanan sebelum pertama kali dipakai.
-- **Timer** sekarang ada di tab Latihan → Timer (chip timer di atas layar tetap bisa diketuk).
+- **Timer** melayang di bawah halaman Pohon, detail gerakan, dan Latihan (tidak pindah tab). Ketuk bar untuk panel lengkap: Istirahat, Tahan, Interval (Tabata dll.), Stopwatch, dengan rekomendasi waktu per gerakan. Bunyi: peluit saat mulai/berhenti, ding-dong di 10 detik terakhir, bip 3-2-1. Istirahat "Otomatis" (Pengaturan) memakai 60–180 dtk sesuai level gerakan.
 
 ## Mencoba di komputer
 

@@ -5,7 +5,7 @@
     version: 1,
     mastered: {},          // { idGerakan: "YYYY-MM-DD" }
     logs: {},              // { idGerakan: [ {id, date, sets, value, note} ] }
-    settings: { restSec: 90, sound: true, vibrate: true, theme: "dark", reminder: { on: false, time: "17:00" } },
+    settings: { restSec: 0, sound: true, vibrate: true, theme: "dark", reminder: { on: false, time: "17:00" } },
     assessmentDone: false,
     lastCategory: "push",
     profile: { username: "" },

@@ -4,7 +4,7 @@
  * Video YouTube tidak di-cache (tetap butuh internet).
  * Naikkan angka VERSION kalau ingin memaksa cache lama dibersihkan.
  */
-const VERSION = "v3";
+const VERSION = "v4";
 const CACHE = "antigravitas-" + VERSION;
 const SHELL = [
   "./", "./index.html", "./manifest.json", "./css/style.css",

@@ -31,7 +31,6 @@
   <nav class="subtabs" id="subtabs" aria-label="Bagian latihan" hidden>
     <a href="#/latihan" data-sub="latihan">🏋️ Latihan</a>
     <a href="#/napas" data-sub="napas">🫁 Napas</a>
-    <a href="#/timer" data-sub="timer">⏱️ Timer</a>
   </nav>
   <main id="view" tabindex="-1"></main>
 
@@ -57,6 +56,15 @@
       <span>Atur</span>
     </a>
   </nav>
+
+  <div class="tdock" id="timerDock" hidden>
+    <button class="td-main" aria-label="Buka timer">
+      <span class="td-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M10 2.5h4"/></svg></span>
+      <span class="td-txt"><b class="td-time">Timer</b><small class="td-sub"></small></span>
+    </button>
+    <button class="td-act" aria-label="Mulai / jeda timer">▶</button>
+    <i class="td-prog"></i>
+  </div>
 
   <div class="sheet" id="sheet" hidden>
     <div class="sheet-backdrop" data-close></div>

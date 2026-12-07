@@ -614,3 +614,52 @@ body, .topbar, .bottom-nav, .card, .node { transition: background-color .2s, bor
 .br-rounds { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; justify-content: center; }
 .br-rounds span { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .br-orb { transition-duration: 0s !important; } }
+
+/* ---------- Timer dock (Pohon & Latihan) ---------- */
+.subtabs { grid-template-columns: repeat(2, 1fr); }
+.tdock {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 26;
+  bottom: calc(var(--nav-h) + var(--safe-b) + 8px);
+  width: calc(100% - 24px); max-width: 536px; height: 58px;
+  display: flex; align-items: center; gap: 6px; padding: 0 6px 0 4px; overflow: hidden;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+.td-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 100%; border: 0; background: transparent; text-align: left; cursor: pointer; padding: 0 6px; }
+.td-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--surface); flex: none; color: var(--accent-text); }
+.td-ic svg { width: 22px; height: 22px; }
+.td-txt { min-width: 0; display: flex; flex-direction: column; }
+.td-time { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.td-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.td-act { flex: none; min-width: 64px; height: 44px; padding: 0 12px; border-radius: 13px; border: 0; background: var(--accent); color: #111; font-weight: 800; font-size: 15px; cursor: pointer; }
+.td-act:active { transform: scale(.95); }
+.td-prog { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent); transition: width .2s linear; }
+.tdock.is-active .td-time { font-size: 20px; }
+.tdock.is-work .td-prog, .tdock.is-work .td-act { background: var(--ok); }
+.tdock.is-low { border-color: var(--danger); animation: tdPulse 1s ease-in-out infinite; }
+.tdock.is-low .td-time { color: var(--danger); }
+@keyframes tdPulse { 50% { box-shadow: 0 0 0 4px rgba(255,77,94,.25), 0 8px 24px rgba(0,0,0,.35); } }
+@media (prefers-reduced-motion: reduce) { .tdock.is-low { animation: none; } }
+body.has-dock main { padding-bottom: calc(var(--nav-h) + var(--safe-b) + 92px); }
+body.has-dock .has-action-bar { padding-bottom: calc(var(--nav-h) + var(--safe-b) + 168px); }
+body.has-dock .action-bar { bottom: calc(var(--nav-h) + var(--safe-b) + 66px); }
+.t-seg { grid-template-columns: repeat(4, 1fr); margin-top: 0; }
+.t-seg button { font-size: 13px; padding: 2px; min-height: 44px; }
+.t-clock { width: min(56vw, 210px); margin: 14px auto 6px; }
+.t-clock .time { font-size: clamp(40px, 13vw, 52px); }
+.t-clock.work .prog { stroke: var(--ok); }
+.t-clock.low .prog { stroke: var(--danger); }
+.t-clock.low .time { color: var(--danger); }
+.t-h { margin-top: 8px; font-weight: 600; }
+.t-recs { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.t-rec { display: flex; align-items: center; gap: 10px; text-align: left; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); cursor: pointer; }
+.t-rec b { flex: none; font-size: 16px; min-width: 64px; }
+.t-rec small { color: var(--muted); font-size: 12px; }
+.t-rec.on { border-color: var(--accent); background: var(--accent-soft); }
+.t-ivp { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 4px; }
+.t-ivp .fchip { min-height: 36px; font-size: 13px; padding: 4px 10px; }
+.t-step { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.t-step span { font-weight: 600; color: var(--muted); }
+.t-step div { display: flex; align-items: center; gap: 10px; }
+.t-step b { min-width: 52px; text-align: center; font-size: 18px; font-variant-numeric: tabular-nums; }
+.t-step button { width: 44px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-size: 20px; font-weight: 800; cursor: pointer; }
