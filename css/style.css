@@ -676,3 +676,23 @@ body.has-dock .action-bar { bottom: calc(var(--nav-h) + var(--safe-b) + 66px); }
 /* pohon skill & grafik tetap kiri-ke-kanan */
 [dir="rtl"] .tree-scroll, [dir="rtl"] .tree, [dir="rtl"] svg, [dir="rtl"] canvas, [dir="rtl"] .td-time, [dir="rtl"] .switch { direction: ltr; }
 [dir="rtl"] p, [dir="rtl"] li, [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 { unicode-bidi: plaintext; }
+
+/* ===== Kelenturan / pemanasan terpandu ===== */
+.subtabs a { white-space: nowrap; }
+.st-guide { width: 100%; justify-content: center; margin-bottom: 10px; border-style: dashed; }
+.st-ring-w { position: relative; width: min(62vw, 240px); aspect-ratio: 1; margin: 16px 0 8px; display: grid; place-items: center; }
+.st-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.st-ring circle { fill: none; stroke-width: 8; }
+.st-ring .st-bg { stroke: var(--surface-2); }
+.st-ring .st-fg { stroke: var(--ok); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .2s linear; }
+.st-stage.prep .st-fg { stroke: var(--accent); }
+.st-stage.paused .br-count { opacity: .45; }
+.st-phase { font-size: 15px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.st-side { font-size: 16px; font-weight: 800; color: var(--accent-text); min-height: 20px; }
+.st-name { margin: 4px 0 2px; font-size: 24px; }
+.st-next { margin-top: 8px; min-height: 18px; }
+.st-bar { width: 100%; max-width: 360px; margin-top: 12px; }
+.st-bar i { background: var(--ok); }
+.st-list { padding-left: 20px; margin: 0; }
+.st-list li { margin: 0 0 10px; }
+[dir="rtl"] .st-list { padding-left: 0; padding-right: 20px; }

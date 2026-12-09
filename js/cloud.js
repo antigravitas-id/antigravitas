@@ -89,11 +89,17 @@
       prefs: (same && useRemote ? rb.prefs : lb.prefs) || lb.prefs || rb.prefs,
       sessions: sessions.slice(-500)
     });
+    // kelenturan: sesi digabung
+    const lx = local.stretch || {}, rx = r.stretch || {};
+    const xs = (lx.sessions || []).slice();
+    (rx.sessions || []).forEach(x => { if (!xs.some(y => y.id === x.id)) xs.push(x); });
+    xs.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    out.stretch = Object.assign({}, lx, { prefs: (same && useRemote ? rx.prefs : lx.prefs) || lx.prefs || rx.prefs, sessions: xs.slice(-500) });
     out.meta = { uid, updatedAt: Math.max(lT, rT) };
     return out;
   }
   C.merge = merge;
-  const sig = s => JSON.stringify([s.mastered, s.logs, s.settings, s.profile, s.assessmentDone, s.deletedLogs, s.workout, s.badges, s.nutrition && s.nutrition.days, s.nutrition && s.nutrition.profile, s.breath && s.breath.sessions]);
+  const sig = s => JSON.stringify([s.mastered, s.logs, s.settings, s.profile, s.assessmentDone, s.deletedLogs, s.workout, s.badges, s.nutrition && s.nutrition.days, s.nutrition && s.nutrition.profile, s.breath && s.breath.sessions, s.stretch && s.stretch.sessions]);
 
   /* ---------- kirim / ambil ---------- */
   let timer = null, pushing = false, again = false;

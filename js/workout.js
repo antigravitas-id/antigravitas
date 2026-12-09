@@ -205,8 +205,13 @@
     ["warmup", "main", "cool"].forEach(ph => {
       const its = t.items.map((it, i) => [it, i]).filter(([it]) => it.phase === ph);
       if (!its.length) return;
-      list += `<h3 class="section-title" style="margin-top:18px">${PHASE_TITLE[ph]}</h3>` + its.map(([it, i]) => itemCard(it, i, t.mode)).join("");
+      const guide = ph === "warmup" ? App.Stretch.warmFor(t.items.filter(x => x.phase === "main")) : ph === "cool" ? "pendinginan" : null;
+      list += `<h3 class="section-title" style="margin-top:18px">${PHASE_TITLE[ph]}</h3>`
+        + (guide ? `<a class="btn btn-ghost st-guide" href="#/lentur/${guide}">▶ ${ph === "warmup" ? "Ikuti pemanasan terpandu" : "Ikuti pendinginan terpandu"} · ± ${Math.max(1, Math.round(App.Stretch.totalSec(guide) / 60))} menit</a>` : "")
+        + its.map(([it, i]) => itemCard(it, i, t.mode)).join("");
     });
+    if (t.items.length && !t.items.some(x => x.phase === "cool"))
+      list += `<h3 class="section-title" style="margin-top:18px">${PHASE_TITLE.cool}</h3><a class="btn btn-ghost st-guide" href="#/lentur/pendinginan">▶ Ikuti pendinginan terpandu · ± ${Math.max(1, Math.round(App.Stretch.totalSec("pendinginan") / 60))} menit</a>`;
 
     view.innerHTML = `
       <div class="hero wo-hero">

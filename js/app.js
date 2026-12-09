@@ -13,6 +13,7 @@
     progres:    { nav: "progres",    title: "Progres",     render: v => App.Progress.render(v) },
     timer:      { nav: "latihan",    title: "Latihan",     render: () => { location.replace("#/latihan"); setTimeout(() => App.Timer.openPanel(), 50); } },
     napas:      { nav: "latihan",    title: "Napas",       sub: "napas", back: p => !!p[0], render: (v, p) => App.Breath.render(v, p) },
+    lentur:     { nav: "latihan",    title: "Kelenturan",  sub: "lentur", back: p => !!p[0], render: (v, p) => App.Stretch.render(v, p) },
     makan:      { nav: "makan",      title: "Makan",       back: p => p[0] === "profil", render: (v, p) => App.Nutrition.render(v, p) },
     pengaturan: { nav: "pengaturan", title: "Pengaturan",  render: v => App.Settings.render(v) },
     tes:        { nav: "",           title: "Tes Level Awal", back: true, render: v => App.Assessment.render(v) }
@@ -29,6 +30,7 @@
 
     if (name !== "tes" && lastRoute === "tes") App.Assessment.reset();
     if (lastRoute === "napas" && !App._rerendering) App.Breath.stop();
+    if (lastRoute === "lentur" && !App._rerendering) App.Stretch.stop();
     const keepScroll = lastRoute === name && name === "gerakan" && App._rerendering;
     lastRoute = name;
 
@@ -85,7 +87,7 @@
     window.AGTheme.apply(App.Store.state.settings.theme);
     if (!document.getElementById("sheet").hidden) return;
     if (location.hash.startsWith("#/tes") && App.Store.state.assessmentDone) { location.hash = "#/pohon"; return; }
-    if (App.Breath.active()) return;   // jangan ganggu sesi napas yang sedang jalan
+    if (App.Breath.active() || App.Stretch.active()) return;   // jangan ganggu sesi napas yang sedang jalan
     if (!location.hash.startsWith("#/tes")) App.rerender();
   });
   App.Cloud.init();

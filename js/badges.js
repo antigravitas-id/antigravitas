@@ -59,6 +59,9 @@
     { id: "air", ikon: "💧", nama: "Cukup Minum", desc: "Capai target air minum dalam sehari", progress: st => [waterHit(st), 1] },
     { id: "napas-1", ikon: "🫁", nama: "Tarik Napas", desc: "Selesaikan 1 sesi latihan napas", progress: st => [st.breath.sessions.length, 1] },
     { id: "napas-20", ikon: "🧘", nama: "Napas Teratur", desc: "20 sesi latihan napas", progress: st => [st.breath.sessions.length, 20] },
+    { id: "lentur-1", ikon: "🤸", nama: "Mulai Lentur", desc: "Selesaikan 1 sesi pemanasan, pendinginan, atau kelenturan", progress: st => [(st.stretch || { sessions: [] }).sessions.length, 1] },
+    { id: "lentur-20", ikon: "🐈", nama: "Selentur Kucing", desc: "20 sesi kelenturan", progress: st => [(st.stretch || { sessions: [] }).sessions.filter(x => ["hamstring", "pinggul", "bahu", "harian"].includes(x.routine)).length, 20] },
+    { id: "pemanasan-10", ikon: "🔥", nama: "Selalu Pemanasan", desc: "10 sesi pemanasan terpandu", progress: st => [(st.stretch || { sessions: [] }).sessions.filter(x => /^pemanasan/.test(x.routine)).length, 10] },
     { id: "tahan-60", ikon: "⏱️", nama: "Satu Menit", desc: "Tahan napas 1 menit di Napas Power", progress: () => [App.Breath ? App.Breath.bestRetention() : 0, 60] },
     { id: "tahan-120", ikon: "🐋", nama: "Paus", desc: "Tahan napas 2 menit di Napas Power", progress: () => [App.Breath ? App.Breath.bestRetention() : 0, 120] }
   ].concat(window.CATEGORIES.map(c => ({

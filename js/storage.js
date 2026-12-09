@@ -31,6 +31,10 @@
       safetyOk: false,
       prefs: { box: 6, r478: 4, pulih: 9, powerRounds: 3, powerBreaths: 30 },
       sessions: []         // [{id, date, mode, dur, rounds:[detik tahan]}]
+    },
+    stretch: {             // pemanasan, pendinginan & kelenturan
+      prefs: { hold: 30 },
+      sessions: []         // [{id, date, routine, dur, steps}]
     }
   });
   function normalize(o) {
@@ -53,6 +57,9 @@
     s.breath = Object.assign(D.breath, s.breath || {});
     s.breath.prefs = Object.assign(DEFAULT().breath.prefs, s.breath.prefs || {});
     if (!Array.isArray(s.breath.sessions)) s.breath.sessions = [];
+    s.stretch = Object.assign(D.stretch, s.stretch || {});
+    s.stretch.prefs = Object.assign(DEFAULT().stretch.prefs, s.stretch.prefs || {});
+    if (!Array.isArray(s.stretch.sessions)) s.stretch.sessions = [];
     return s;
   }
 
