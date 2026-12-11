@@ -42,6 +42,7 @@
     return { html: cells, label, count };
   }
 
+  let exSel = null, exMode = "best";
   function render(view) {
     const days = S().trainingDays();
     const st = streaks(days);
@@ -60,6 +61,8 @@
     // gerakan terbuka yang siap dilatih (rekomendasi)
     const badges = App.Badges.status().sort((a, b) => (b.earned - a.earned) || (b.value / b.target - a.value / a.target));
     const ready = window.EXERCISES.filter(e => S().status(e.id) === "open").sort((a, b) => a.level - b.level).slice(0, 6);
+    const logged = window.EXERCISES.filter(e => S().logs(e.id).length).sort((a, b) => S().logs(b.id).length - S().logs(a.id).length);
+    if (!logged.some(e => e.id === exSel)) exSel = logged.length ? logged[0].id : null;
 
     view.innerHTML = `
       <div class="stats">
@@ -80,6 +83,18 @@
       </div>
 
       <div class="section"><div class="card" id="weekChart"></div></div>
+
+      ${App.Challenges.section()}
+
+      ${logged.length ? `<div class="section">
+        <h3 class="section-title">📈 Grafik per gerakan</h3>
+        <div class="card">
+          <select class="input" id="exSel">${logged.map(e => `<option value="${e.id}" ${e.id === exSel ? "selected" : ""}>${App.esc(e.nama)} (${S().logs(e.id).length})</option>`).join("")}</select>
+          <div class="seg" style="margin-top:8px"><button data-em="best" class="${exMode === "best" ? "active" : ""}">Terbaik per hari</button><button data-em="vol" class="${exMode === "vol" ? "active" : ""}">Volume (set × nilai)</button></div>
+          <div id="exProg" style="margin-top:8px"></div>
+        </div></div>` : ""}
+
+      ${App.Photos.section()}
 
       <div class="section">
         <h3 class="section-title">Lencana · ${badges.filter(b => b.earned).length}/${badges.length}</h3>
@@ -120,6 +135,25 @@
       App.toast(`${b.ikon} ${App.t(b.nama)}: ${App.t(b.desc)}` + (b.earned ? (b.date ? ` · ${App.t("didapat")} ${App.fmtDate(b.date)}` : "") : ` · ${b.value}/${b.target}`));
     });
     view.querySelector("[data-share]").onclick = () => App.Share.open();
+    App.Photos.wire(view);
+    const drawEx = () => {
+      const el = view.querySelector("#exProg"); if (!el || !exSel) return;
+      const ex = S().byId[exSel], unit = ex.tipe === "tahan" ? App.t("detik") : App.t("repetisi");
+      const byDay = {};
+      S().logs(exSel).forEach(l => { const o = byDay[l.date] = byDay[l.date] || { best: 0, vol: 0 }; o.best = Math.max(o.best, l.value); o.vol += l.sets * l.value; });
+      const data = Object.keys(byDay).sort().slice(-30).map(d => {
+        const [y, m, dd] = d.split("-").map(Number);
+        return { label: new Date(y, m - 1, dd).toLocaleDateString(App.locale, { day: "numeric", month: "short" }), value: byDay[d][exMode], date: d };
+      });
+      if (data.length < 2) { el.innerHTML = `<p class="small muted" style="margin:6px 0 0">Catat minimal 2 hari latihan untuk melihat grafik.</p>`; return; }
+      const first = data[0].value, last = data[data.length - 1].value, pct = first ? Math.round((last - first) / first * 100) : 0;
+      App.Charts.line(el, data, { title: exMode === "best" ? `${App.t("Terbaik per hari")} (${unit})` : `${App.t("Volume")} (${unit})`, fmt: d => `${App.fmtDate(d.date)} · <b>${d.value}</b> ${unit}` });
+      el.insertAdjacentHTML("beforeend", `<p class="small ${pct >= 0 ? "" : "muted"}" style="margin:6px 0 0">${pct >= 0 ? "📈" : "📉"} ${pct >= 0 ? "+" : ""}${pct}% ${App.t("sejak catatan pertama")}</p>`);
+    };
+    const es = view.querySelector("#exSel");
+    if (es) es.onchange = () => { exSel = es.value; drawEx(); };
+    view.querySelectorAll("[data-em]").forEach(b => b.onclick = () => { exMode = b.dataset.em; view.querySelectorAll("[data-em]").forEach(x => x.classList.toggle("active", x === b)); drawEx(); });
+    drawEx();
 
     view.querySelectorAll("[data-cal]").forEach(b => b.onclick = () => {
       const n = calOffset + Number(b.dataset.cal);

@@ -333,6 +333,8 @@
         <button class="w-btn plus" data-water="1" aria-label="Tambah gelas">＋</button>
       </div>
 
+      ${curDate === today ? App.Body.card() : ""}
+
       <div class="seg" style="margin-top:14px">
         <button data-tab="catat" class="${tab === "catat" ? "active" : ""}">📋 Catatan</button>
         <button data-tab="menu" class="${tab === "menu" ? "active" : ""}">✨ Menu saran</button>
@@ -347,6 +349,7 @@
       if (nd <= today) { curDate = nd; render(view, p); }
     });
     view.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; render(view, p); });
+    App.Body.wire(view, () => render(view, p));
     view.querySelectorAll("[data-water]").forEach(b => b.onclick = () => {
       const dd = day(curDate, true);
       dd.water = Math.max(0, Math.min(30, dd.water + Number(b.dataset.water)));
@@ -518,7 +521,10 @@
     form.onsubmit = e => {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      N().profile = read(); N().menu = null; S().save();
+      const prevW = (N().profile || {}).weight;
+      N().profile = read(); N().menu = null;
+      if (N().profile.weight !== prevW) App.Body.record(N().profile.weight, null, true);
+      S().save();
       App.toast("Profil tersimpan"); location.hash = "#/makan";
     };
     preview();

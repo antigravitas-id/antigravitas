@@ -62,6 +62,10 @@
     { id: "lentur-1", ikon: "🤸", nama: "Mulai Lentur", desc: "Selesaikan 1 sesi pemanasan, pendinginan, atau kelenturan", progress: st => [(st.stretch || { sessions: [] }).sessions.length, 1] },
     { id: "lentur-20", ikon: "🐈", nama: "Selentur Kucing", desc: "20 sesi kelenturan", progress: st => [(st.stretch || { sessions: [] }).sessions.filter(x => ["hamstring", "pinggul", "bahu", "harian"].includes(x.routine)).length, 20] },
     { id: "pemanasan-10", ikon: "🔥", nama: "Selalu Pemanasan", desc: "10 sesi pemanasan terpandu", progress: st => [(st.stretch || { sessions: [] }).sessions.filter(x => /^pemanasan/.test(x.routine)).length, 10] },
+    { id: "tantangan-1", ikon: "🏆", nama: "Penakluk Tantangan", desc: "Selesaikan 1 tantangan bulanan", progress: () => [App.Challenges ? App.Challenges.completedTotal() : 0, 1] },
+    { id: "tantangan-10", ikon: "🥇", nama: "Pemburu Tantangan", desc: "Selesaikan 10 tantangan bulanan", progress: () => [App.Challenges ? App.Challenges.completedTotal() : 0, 10] },
+    { id: "tantangan-full", ikon: "👑", nama: "Juara Bulanan", desc: "Selesaikan semua tantangan dalam satu bulan", progress: () => [App.Challenges ? App.Challenges.fullMonths() : 0, 1] },
+    { id: "berat-4", ikon: "⚖️", nama: "Pantau Badan", desc: "Catat berat badan di 4 hari berbeda", progress: st => [(st.nutrition.body || []).length, 4] },
     { id: "tahan-60", ikon: "⏱️", nama: "Satu Menit", desc: "Tahan napas 1 menit di Napas Power", progress: () => [App.Breath ? App.Breath.bestRetention() : 0, 60] },
     { id: "tahan-120", ikon: "🐋", nama: "Paus", desc: "Tahan napas 2 menit di Napas Power", progress: () => [App.Breath ? App.Breath.bestRetention() : 0, 120] }
   ].concat(window.CATEGORIES.map(c => ({
@@ -78,6 +82,7 @@
 
   /* Periksa lencana baru; tampilkan notifikasi untuk yang baru didapat */
   function check(quiet) {
+    if (App.Challenges) App.Challenges.check(quiet);
     const st = S().state, fresh = [];
     LIST.forEach(b => {
       if (st.badges[b.id]) return;

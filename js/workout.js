@@ -9,8 +9,43 @@
     { id: "kaki", label: "🦵 Kaki", desc: "Kaki dan lompatan" },
     { id: "core", label: "🔥 Core", desc: "Perut, punggung, flag" },
     { id: "skill", label: "🤸 Skill", desc: "Handstand, lever, planche, muscle up, rings" },
-    { id: "mobilitas", label: "🧘 Mobilitas", desc: "Kelenturan dan pemulihan" }
+    { id: "mobilitas", label: "🧘 Mobilitas", desc: "Kelenturan dan pemulihan" },
+    { id: "istirahat", label: "😴 Istirahat", desc: "Hari libur untuk pemulihan" }
   ];
+  /* rencana mingguan (Senin–Minggu) berdasarkan jumlah hari latihan */
+  const PLAN_TPL = {
+    2: ["seimbang", "istirahat", "istirahat", "seimbang", "istirahat", "istirahat", "istirahat"],
+    3: ["seimbang", "istirahat", "seimbang", "istirahat", "seimbang", "istirahat", "istirahat"],
+    4: ["dorong", "tarik", "istirahat", "kaki", "skill", "istirahat", "istirahat"],
+    5: ["dorong", "tarik", "kaki", "istirahat", "skill", "seimbang", "istirahat"],
+    6: ["dorong", "tarik", "kaki", "dorong", "tarik", "kaki", "istirahat"]
+  };
+  const weekday = d => ((d || new Date()).getDay() + 6) % 7;   // 0 = Senin
+  const dayShort = i => App.locale === "id-ID" ? ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"][i]
+    : new Date(2024, 0, 1 + i).toLocaleDateString(App.locale, { weekday: "short" });
+  const dayLong = i => new Date(2024, 0, 1 + i).toLocaleDateString(App.locale, { weekday: "long" });
+  function todayFocus() {
+    const p = S().state.workout.prefs;
+    if (p.override && p.override.date === S().today()) return p.override.focus;
+    if (Array.isArray(p.plan) && p.plan[weekday()]) return p.plan[weekday()];
+    return p.focus;
+  }
+  const isRestDay = () => todayFocus() === "istirahat";
+
+  /* alat yang dibutuhkan sebuah gerakan */
+  function needs(ex) {
+    const id = ex.id, c = ex.kategori;
+    if (c === "rings" || /^ring-/.test(id)) return ["rings"];
+    if (c === "flag") return ["tiang"];
+    if (/bench-dip/.test(id)) return [];
+    if (/straight-bar-dip|korean-dip/.test(id)) return ["palang"];
+    if (c === "dip" || /parallel|weighted-dip|russian-dip/.test(id)) return ["paralel"];
+    if (["pull", "muscleup", "frontlever", "backlever"].includes(c)) return ["palang"];
+    if (/pull-up|chin-up|hang|muscle-up|lever|toes-to-bar|windshield|skin-the-cat|row|scapula-pull|inverted/.test(id)) return ["palang"];
+    return [];
+  }
+  const hasEquip = ex => { const eq = S().state.settings.equip || {}; return needs(ex).every(k => eq[k] !== false); };
+  const EQUIP = { palang: "Palang pull up", paralel: "Palang paralel / dip", rings: "Gelang (rings)", tiang: "Tiang (untuk flag)" };
   const PHASE_TITLE = { warmup: "Pemanasan", main: "Inti", cool: "Pendinginan" };
 
   /* ---------- bantuan ---------- */
@@ -54,7 +89,7 @@
   /* ---------- mesin rekomendasi ---------- */
   function recommend(opts) {
     const st = S().state, today = S().today(), todayN = dayNum(today);
-    const prefs = st.workout.prefs, focus = prefs.focus, count = Math.min(6, Math.max(3, prefs.count || 4));
+    const prefs = st.workout.prefs, tf = todayFocus(), focus = tf === "istirahat" ? "mobilitas" : tf, count = Math.min(6, Math.max(3, prefs.count || 4));
     const rand = rng(today + "|" + (opts && opts.seed || 0));
     const exclude = new Set((opts && opts.exclude) || []);
 
@@ -88,7 +123,7 @@
     };
 
     const allowMob = focus === "mobilitas";
-    const pool = window.EXERCISES.filter(e => !exclude.has(e.id) && (allowMob || e.kategori !== "mobilitas"));
+    const pool = window.EXERCISES.filter(e => !exclude.has(e.id) && hasEquip(e) && (allowMob || e.kategori !== "mobilitas"));
     let cands = pool.filter(e => S().status(e.id) === "open").map(e => score(e, false));
     if (cands.length < count + 2) {
       // pengguna mahir: tambahkan gerakan yang sudah dikuasai sebagai latihan pemeliharaan
@@ -132,12 +167,12 @@
   }
   function build(seed) {
     const w = S().state.workout;
-    w.today = { date: S().today(), mode: w.mode, seed: seed || 0, items: w.mode === "custom" ? fromCustom() : recommend({ seed }) };
+    w.today = { date: S().today(), mode: w.mode, seed: seed || 0, focus: todayFocus(), items: w.mode === "custom" ? fromCustom() : recommend({ seed }) };
     S().save(true);
   }
   function ensureToday() {
     const w = S().state.workout;
-    if (!w.today || w.today.date !== S().today() || w.today.mode !== w.mode) build(0);
+    if (!w.today || w.today.date !== S().today() || w.today.mode !== w.mode || (w.mode === "auto" && w.today.focus && w.today.focus !== todayFocus() && !w.today.items.some(i => i.done.some(Boolean)))) build(0);
     return w.today;
   }
   const progressOf = t => {
@@ -164,6 +199,7 @@
       S().state.workout.completed.push(t.date);
       S().save();
       if (navigator.vibrate && S().state.settings.vibrate) navigator.vibrate([80, 60, 80]);
+      if (App.Reminder) { App.Reminder.celebrate(); App.Reminder.persist(); }
     } else S().save();
     if (App.Badges) App.Badges.check();
     render(view);
@@ -199,7 +235,8 @@
     const t = ensureToday();
     const pr = progressOf(t);
     const minutes = Math.max(5, Math.round(t.items.reduce((s, it) => s + it.sets * (40 + (S().state.settings.restSec || 90)), 0) / 60));
-    const focus = FOCUS.find(f => f.id === w.prefs.focus) || FOCUS[0];
+    const focus = FOCUS.find(f => f.id === todayFocus()) || FOCUS[0];
+    const plan = w.prefs.plan, wd = weekday();
 
     let list = "";
     ["warmup", "main", "cool"].forEach(ph => {
@@ -222,6 +259,19 @@
           <p class="small" style="margin-top:6px">${pr.done} dari ${pr.total} gerakan selesai</p>
         </div>
       </div>
+
+      ${plan ? `<button class="card plan-card" data-plan>
+          <div class="plan-h"><b>📅 Rencana minggu ini</b><span class="small muted">Ubah ›</span></div>
+          <div class="plan-days">${plan.map((f, i) => { const F = FOCUS.find(x => x.id === f) || FOCUS[0]; return `<span class="pd ${i === wd ? "today" : ""} ${f === "istirahat" ? "rest" : ""}"><small>${dayShort(i)}</small><i>${F.label.split(" ")[0]}</i></span>`; }).join("")}</div>
+        </button>` : `<button class="btn btn-ghost" data-plan style="margin-top:14px;width:100%">📅 Buat rencana mingguan</button>`}
+
+      ${w.mode === "auto" && isRestDay() ? `<div class="card rest-card">
+          <div style="font-size:36px">😴</div>
+          <b>Hari istirahat sesuai rencana</b>
+          <p class="small muted" style="margin:4px 0 10px">Otot tumbuh saat istirahat. Isi dengan kelenturan atau latihan napas ringan.</p>
+          <div class="btn-row"><a class="btn" href="#/lentur">🤸 Kelenturan</a><a class="btn" href="#/napas">🫁 Napas</a></div>
+          <button class="btn btn-ghost" data-trainanyway style="margin-top:8px">Tetap latihan hari ini</button>
+        </div>` : ""}
 
       <div class="seg" style="margin-top:14px">
         <button data-mode="auto" class="${w.mode === "auto" ? "active" : ""}">✨ Rekomendasi</button>
@@ -256,6 +306,9 @@
       if (t.items.some(i => i.done.some(Boolean))) App.toast("Rencana diacak ulang");
       build((t.seed || 0) + 1); render(view);
     };
+    view.querySelectorAll("[data-plan]").forEach(b => b.onclick = () => openPlan(view));
+    const ta = view.querySelector("[data-trainanyway]");
+    if (ta) ta.onclick = () => { w.prefs.override = { date: S().today(), focus: "seimbang" }; S().save(); build(0); render(view); };
     const pf = view.querySelector("[data-prefs]");
     if (pf) pf.onclick = () => openPrefs(view);
     const share = view.querySelector("[data-share]");
@@ -283,7 +336,7 @@
       <h3 class="sheet-title">Atur rekomendasi</h3>
       <p class="muted small" style="margin:0 0 8px">Fokus latihan hari ini</p>
       <div class="options" id="focusOpts" style="margin-top:0">
-        ${FOCUS.map(f => `<button class="option ${f.id === focus ? "sel" : ""}" data-f="${f.id}"><span><b>${f.label}</b><br><span class="small muted" style="font-weight:500">${f.desc}</span></span></button>`).join("")}
+        ${FOCUS.filter(f => f.id !== "istirahat").map(f => `<button class="option ${f.id === focus ? "sel" : ""}" data-f="${f.id}"><span><b>${f.label}</b><br><span class="small muted" style="font-weight:500">${f.desc}</span></span></button>`).join("")}
       </div>
       <label class="field"><span>Jumlah gerakan inti</span>
         <div class="stepper"><button type="button" data-c="-1">−</button><input class="input" id="cnt" readonly value="${count}"><button type="button" data-c="1">+</button></div>
@@ -298,8 +351,36 @@
         body.querySelector("#cnt").value = count;
       });
       body.querySelector("[data-ok]").onclick = () => {
-        w.prefs = { focus, count }; S().save(); App.sheet.close(); build(0); render(view);
+        Object.assign(w.prefs, { focus, count }); if (w.prefs.plan) w.prefs.override = { date: S().today(), focus }; S().save(); App.sheet.close(); build(0); render(view);
       };
+    });
+  }
+
+  /* ---------- rencana mingguan ---------- */
+  function openPlan(view) {
+    const w = S().state.workout;
+    let plan = (w.prefs.plan || PLAN_TPL[3]).slice();
+    const opts = f => FOCUS.map(x => `<option value="${x.id}" ${x.id === f ? "selected" : ""}>${x.label}</option>`).join("");
+    const draw = body => {
+      body.querySelector("#planRows").innerHTML = plan.map((f, i) => `<label class="plan-row"><span>${dayLong(i)}</span>
+        <select class="input" data-d="${i}">${opts(f)}</select></label>`).join("");
+      body.querySelectorAll("[data-d]").forEach(s => s.onchange = () => { plan[Number(s.dataset.d)] = s.value; });
+      body.querySelector("#planCount").textContent = plan.filter(f => f !== "istirahat").length;
+    };
+    App.sheet.open(`
+      <h3 class="sheet-title">📅 Rencana mingguan</h3>
+      <p class="small muted" style="margin:0 0 8px">Tiap hari punya fokus. Latihan harian otomatis mengikuti rencana ini.</p>
+      <p class="small" style="margin:0 0 6px"><b>Pilih cepat:</b></p>
+      <div class="br-opts" style="margin-top:0">${[2, 3, 4, 5, 6].map(n => `<button class="fchip" data-tpl="${n}">${n}× seminggu</button>`).join("")}</div>
+      <div id="planRows" style="margin-top:12px"></div>
+      <p class="small muted"><span id="planCount"></span> hari latihan per minggu</p>
+      <div class="btn-col"><button class="btn btn-primary" data-ok>Simpan rencana</button>
+        ${w.prefs.plan ? `<button class="btn btn-ghost" data-clear>Hapus rencana</button>` : ""}</div>`, body => {
+      draw(body);
+      body.querySelectorAll("[data-tpl]").forEach(b => b.onclick = () => { plan = PLAN_TPL[b.dataset.tpl].slice(); draw(body); });
+      body.querySelector("[data-ok]").onclick = () => { w.prefs.plan = plan; w.prefs.override = null; S().save(); App.sheet.close(); build(0); render(view); App.Reminder && App.Reminder.persist && App.Reminder.persist(); };
+      const cl = body.querySelector("[data-clear]");
+      if (cl) cl.onclick = () => { w.prefs.plan = null; w.prefs.override = null; S().save(); App.sheet.close(); build(0); render(view); };
     });
   }
 
@@ -382,5 +463,5 @@
     });
   }
 
-  App.Workout = { render, recommend, parseTarget, group, progressOf, ensureToday };
+  App.Workout = { render, recommend, parseTarget, group, progressOf, ensureToday, todayFocus, isRestDay, weekday, needs, hasEquip, EQUIP, PLAN_TPL, FOCUS };
 })();

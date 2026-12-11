@@ -94,7 +94,7 @@
         </svg>
         <div>
           <h2>${done} dari ${total} gerakan</h2>
-          <p>${App.Cloud.user ? "Halo, " + App.esc(App.Cloud.displayName()) + "! " : ""}sudah kamu kuasai. Ketuk node untuk melihat tutorial.</p>
+          <p>${(App.Cloud.user || App.Store.state.profile.name) ? "Halo, " + App.esc(App.Cloud.displayName() || App.Store.state.profile.name) + "! " : ""}sudah kamu kuasai. Ketuk node untuk melihat tutorial.</p>
         </div>
       </div>
       ${App.Reminder ? App.Reminder.banner() : ""}

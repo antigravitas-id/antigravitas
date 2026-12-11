@@ -16,6 +16,7 @@
     lentur:     { nav: "latihan",    title: "Kelenturan",  sub: "lentur", back: p => !!p[0], render: (v, p) => App.Stretch.render(v, p) },
     makan:      { nav: "makan",      title: "Makan",       back: p => p[0] === "profil", render: (v, p) => App.Nutrition.render(v, p) },
     pengaturan: { nav: "pengaturan", title: "Pengaturan",  render: v => App.Settings.render(v) },
+    mulai:      { nav: "",           title: "",            back: p => p[0] === "profil", render: (v, p) => App.Onboarding.render(v, p) },
     tes:        { nav: "",           title: "Tes Level Awal", back: true, render: v => App.Assessment.render(v) }
   };
 
@@ -75,18 +76,19 @@
   });
 
   // Pertama kali dibuka → tawarkan tes level awal
-  if (!App.Store.state.assessmentDone && !location.hash.startsWith("#/tes")) {
-    location.replace("#/tes");
-  }
+  // Pertama kali dibuka → kenalan (akun Google / tamu + data diri), lalu tes level awal
+  if (!App.Store.state.profile.onboarded && !App.Store.state.assessmentDone && !location.hash.startsWith("#/mulai")) location.replace("#/mulai");
+  else if (App.Store.state.profile.onboarded && !App.Store.state.assessmentDone && !location.hash.startsWith("#/tes")) location.replace("#/tes");
   route();
 
   // Akun: muat ulang tampilan kalau data berubah karena sinkronisasi / keluar
   App.Cloud.onChange(kind => {
-    if (kind === "auth" && location.hash.startsWith("#/pengaturan")) { route(); return; }
+    if (kind === "auth" && (location.hash.startsWith("#/pengaturan") || location.hash.startsWith("#/mulai"))) { route(); return; }
     if (kind !== "data") return;
     window.AGTheme.apply(App.Store.state.settings.theme);
     if (!document.getElementById("sheet").hidden) return;
     if (location.hash.startsWith("#/tes") && App.Store.state.assessmentDone) { location.hash = "#/pohon"; return; }
+    if (location.hash === "#/mulai" && App.Store.state.profile.onboarded) { location.hash = App.Store.state.assessmentDone ? "#/pohon" : "#/tes"; return; }
     if (App.Breath.active() || App.Stretch.active()) return;   // jangan ganggu sesi napas yang sedang jalan
     if (!location.hash.startsWith("#/tes")) App.rerender();
   });

@@ -168,6 +168,15 @@ Catatan:
 - **Grafik**: perkembangan per gerakan (halaman detail) dan hari latihan per minggu (Progres).
 - **Pengingat** (Pengaturan → Pengingat): notifikasi harian. Di Android paling andal kalau aplikasi di-*install* ke layar utama; browser bisa menunda notifikasi.
 - **Bagikan progres**: tombol di halaman Progres membuat gambar 1080×1350 untuk Story/WA.
+- **Awal masuk** (`js/onboarding.js`): pengguna baru melihat pilihan *Masuk dengan Google* atau *Lanjut sebagai tamu*, lalu mengisi nama, umur, jenis kelamin, tinggi, berat, tujuan, hari latihan per minggu, dan alat yang dimiliki, baru kemudian tes level. Tombol Google aktif otomatis setelah Firebase diisi (lihat bagian Login Google); sebelum itu hanya mode tamu. Profil bisa diubah lagi di Pengaturan → Profil.
+- **Rencana mingguan**: tiap hari punya fokus (dorong/tarik/kaki/skill/seimbang/istirahat). Latihan harian mengikuti rencana; di hari istirahat muncul kartu istirahat dengan tombol *Tetap latihan hari ini*.
+- **Filter alat** (Pengaturan → Alat latihan): rekomendasi hanya memakai gerakan yang alatnya ada (palang pull up, paralel, rings, tiang).
+- **Tantangan bulanan** (`js/challenges.js`, halaman Progres): 7 target baru tiap bulan, terhubung ke lencana.
+- **Grafik per gerakan** (Progres): rekor terbaik atau volume per hari untuk gerakan pilihan.
+- **Berat & lingkar pinggang** (tab Makan): catatan harian + grafik; target kalori ikut menyesuaikan.
+- **Foto progres** (Progres): disimpan di IndexedDB HP saja (tidak ikut akun/backup), bisa dibandingkan berdampingan.
+- **Ekspor kalender** (Pengaturan): file `.ics` riwayat latihan dan rencana mingguan berulang (dengan pengingat) untuk Google Calendar dll.
+- **Pengingat pintar**: pesan menyesuaikan streak dan jumlah hari tidak latihan; hari istirahat tidak diingatkan.
 
 ## Makan & latihan napas
 
@@ -176,6 +185,7 @@ Catatan:
   - **Menu saran**: menu sehari (pilihan *Hemat* / *Biasa*) yang porsinya disesuaikan ke targetmu; tiap item bisa diganti, lalu dicatat sekali ketuk.
   - Daftar makanan ada di `data/foods.js` (nilai gizi = perkiraan per porsi umum). Tambah makanan baru dengan menyalin satu baris. Pengguna juga bisa membuat "makanan sendiri" dari aplikasi.
 - **Napas** (tab Latihan → Napas): tutorial inhale/exhale, Box Breathing, 4-7-8, Napas Pemulihan, dan Napas Power (gaya metode Wim Hof) dengan animasi, suara, getar, dan pencatat rekor tahan napas. Napas Power selalu menampilkan peringatan keamanan sebelum pertama kali dipakai.
+- **Lentur** (tab Latihan → Lentur, `js/stretch.js`): pemanasan umum/tubuh atas/kaki, pendinginan, dan rutinitas kelenturan (hamstring, pinggul, bahu, mobilitas harian) dengan timer terpandu, ganti sisi otomatis, suara, dan getar. Latihan harian punya tombol pemanasan & pendinginan terpandu.
 - **Timer** melayang di bawah halaman Pohon, detail gerakan, dan Latihan (tidak pindah tab). Ketuk bar untuk panel lengkap: Istirahat, Tahan, Interval (Tabata dll.), Stopwatch, dengan rekomendasi waktu per gerakan. Bunyi: peluit saat mulai/berhenti, ding-dong di 10 detik terakhir, bip 3-2-1. Istirahat "Otomatis" (Pengaturan) memakai 60–180 dtk sesuai level gerakan.
 
 ## Bahasa (multi-bahasa)

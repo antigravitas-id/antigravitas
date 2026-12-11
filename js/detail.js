@@ -46,6 +46,7 @@
           <span class="pill">Level ${ex.level}</span>
           <span class="pill">${App.esc(App.catName(ex.kategori))}</span>
           <span class="pill">${isHold ? "Tahan" : "Repetisi"}</span>
+          ${App.Workout.needs(ex).map(k => `<span class="pill ${App.Workout.hasEquip(ex) ? "" : "warn"}">🧰 ${App.Workout.EQUIP[k]}</span>`).join("")}
         </div>
         <h2>${App.esc(ex.nama)}</h2>
         <p class="muted" style="margin:0">${App.esc(ex.deskripsi)}</p>

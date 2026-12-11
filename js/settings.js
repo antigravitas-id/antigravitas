@@ -49,6 +49,16 @@
     if (el) el.textContent = syncText();
   });
 
+  function profileCard() {
+    const P = S().state.profile, N = S().state.nutrition.profile || {};
+    const G = { turun: "Turunkan lemak", jaga: "Jaga berat", naik: "Tambah otot" };
+    const bits = [N.age ? `${N.age} ${App.t("tahun")}` : "", N.height ? `${N.height} cm` : "", N.weight ? `${N.weight} kg` : "", G[N.goal] ? App.t(G[N.goal]) : ""].filter(Boolean);
+    return `<div class="card">
+      <b>${App.esc(P.name || App.t("Belum diisi"))}</b>${!App.Cloud.user && P.guest ? ` <span class="pill">👤 ${App.t("Mode tamu")}</span>` : ""}
+      ${bits.length ? `<p class="small muted" style="margin:4px 0 0">${bits.join(" · ")}</p>` : ""}
+      <a class="btn" href="#/mulai/profil" style="margin-top:12px">✏️ Ubah profil</a></div>`;
+  }
+
   function render(view) {
     viewRef = view;
     const st = S().state.settings;
@@ -57,6 +67,19 @@
       <div class="section">
         <h3 class="section-title">Akun</h3>
         ${accountCard()}
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Profil</h3>
+        ${profileCard()}
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Alat latihan</h3>
+        <div class="card">
+          <div class="eq-grid">${Object.keys(App.Workout.EQUIP).map(k => `<label class="check"><input type="checkbox" data-eq="${k}" ${st.equip[k] !== false ? "checked" : ""}> ${App.Workout.EQUIP[k]}</label>`).join("")}</div>
+          <p class="small muted" style="margin:8px 0 0">Latihan harian hanya memakai gerakan yang alatnya kamu punya.</p>
+        </div>
       </div>
 
       <div class="section">
@@ -128,6 +151,11 @@
             <button class="btn btn-primary" data-export>⬇ Ekspor ke file JSON</button>
             <button class="btn" data-import>⬆ Impor dari file JSON</button>
           </div>
+          <p class="small muted" style="margin:14px 0 8px">Ekspor ke kalender (Google Calendar, dll.)</p>
+          <div class="btn-col" style="margin-top:0">
+            <button class="btn" data-ics="history">📅 Riwayat latihan (.ics)</button>
+            <button class="btn" data-ics="plan">🔁 Rencana mingguan (.ics)</button>
+          </div>
           <input type="file" id="importFile" accept="application/json,.json" hidden>
         </div>
       </div>
@@ -175,6 +203,12 @@
     });
     view.querySelector("#restSel").onchange = e => { st.restSec = Number(e.target.value); S().save(); App.toast("Tersimpan"); };
 
+    view.querySelectorAll("[data-eq]").forEach(i => i.onchange = () => {
+      st.equip[i.dataset.eq] = i.checked;
+      const t = S().state.workout.today; if (t && !t.items.some(x => x.done.some(Boolean))) S().state.workout.today = null;
+      S().save(); App.toast("Tersimpan");
+    });
+    view.querySelectorAll("[data-ics]").forEach(b => b.onclick = () => App.Calendar[b.dataset.ics]());
     view.querySelector("[data-export]").onclick = () => {
       const blob = new Blob([S().exportJSON()], { type: "application/json" });
       const a = document.createElement("a");

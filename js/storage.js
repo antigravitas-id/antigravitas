@@ -5,15 +5,17 @@
     version: 1,
     mastered: {},          // { idGerakan: "YYYY-MM-DD" }
     logs: {},              // { idGerakan: [ {id, date, sets, value, note} ] }
-    settings: { restSec: 0, sound: true, vibrate: true, theme: "dark", lang: "", reminder: { on: false, time: "17:00" } },
+    settings: { restSec: 0, sound: true, vibrate: true, theme: "dark", lang: "", reminder: { on: false, time: "17:00" },
+      equip: { palang: true, paralel: true, rings: true, tiang: true } },   // alat latihan yang tersedia
     assessmentDone: false,
     lastCategory: "push",
-    profile: { username: "" },
+    profile: { username: "", name: "", onboarded: false, guest: false },
+    challenges: {},        // { "YYYY-MM:idTantangan": "YYYY-MM-DD" }
     deletedLogs: [],       // id catatan yang dihapus (agar tidak "hidup lagi" saat sinkron)
     meta: { updatedAt: 0, uid: null },
     workout: {             // latihan harian
       mode: "auto",        // "auto" = rekomendasi, "custom" = susunan sendiri
-      prefs: { focus: "seimbang", count: 4 },
+      prefs: { focus: "seimbang", count: 4, plan: null, override: null },   // plan: 7 fokus Senin–Minggu ("istirahat" = libur)
       custom: [],          // [{ ex, sets, value }]
       today: null,         // rencana hari ini
       completed: []        // tanggal latihan harian yang selesai
@@ -24,6 +26,7 @@
       budget: "hemat",
       days: {},            // { "YYYY-MM-DD": { items: [{id, food, qty, meal}], water } }
       custom: [],          // makanan buatan sendiri
+      body: [],            // catatan berat badan [{id, date, weight, waist}]
       deleted: [],         // id item yang dihapus (untuk sinkron)
       menu: null           // saran menu yang sedang tampil
     },
@@ -40,7 +43,11 @@
   function normalize(o) {
     const s = Object.assign(DEFAULT(), o || {});
     s.settings = Object.assign(DEFAULT().settings, s.settings || {});
-    s.profile = Object.assign({ username: "" }, s.profile || {});
+    const hadOnb = s.profile && "onboarded" in s.profile;
+    s.profile = Object.assign({ username: "", name: "", onboarded: false, guest: false }, s.profile || {});
+    if (!hadOnb) s.profile.onboarded = !!s.assessmentDone;   // pengguna lama tidak perlu onboarding
+    s.settings.equip = Object.assign({ palang: true, paralel: true, rings: true, tiang: true }, s.settings.equip || {});
+    if (!s.challenges || typeof s.challenges !== "object") s.challenges = {};
     s.meta = Object.assign({ updatedAt: 0, uid: null }, s.meta || {});
     if (!Array.isArray(s.deletedLogs)) s.deletedLogs = [];
     s.settings.reminder = Object.assign({ on: false, time: "17:00" }, s.settings.reminder || {});
@@ -53,7 +60,7 @@
     const D = DEFAULT();
     s.nutrition = Object.assign(D.nutrition, s.nutrition || {});
     if (!s.nutrition.days || typeof s.nutrition.days !== "object") s.nutrition.days = {};
-    ["custom", "deleted"].forEach(k => { if (!Array.isArray(s.nutrition[k])) s.nutrition[k] = []; });
+    ["custom", "deleted", "body"].forEach(k => { if (!Array.isArray(s.nutrition[k])) s.nutrition[k] = []; });
     s.breath = Object.assign(D.breath, s.breath || {});
     s.breath.prefs = Object.assign(DEFAULT().breath.prefs, s.breath.prefs || {});
     if (!Array.isArray(s.breath.sessions)) s.breath.sessions = [];

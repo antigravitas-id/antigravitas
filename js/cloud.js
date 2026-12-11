@@ -13,7 +13,7 @@
   C.displayName = () => {
     if (!C.user) return "";
     const u = S().state.profile.username;
-    return u || (C.user.name || "").split(" ")[0] || "Atlet";
+    return u || S().state.profile.name || (C.user.name || "").split(" ")[0] || "Atlet";
   };
 
   /* ---------- penggabungan data lokal + akun (fungsi murni) ---------- */
@@ -48,7 +48,8 @@
         if (!out.mastered[id] || d < out.mastered[id]) out.mastered[id] = d;
       });
       out.settings = Object.assign({}, local.settings, r.settings);
-      out.profile = { username: (r.profile && r.profile.username) || (local.profile && local.profile.username) || "" };
+      out.profile = Object.assign({}, local.profile, r.profile, { username: (r.profile && r.profile.username) || (local.profile && local.profile.username) || "" });
+      out.profile.onboarded = !!((local.profile && local.profile.onboarded) || (r.profile && r.profile.onboarded));
     }
     out.assessmentDone = !!(local.assessmentDone || r.assessmentDone);
     // latihan harian: susunan & preferensi ikut versi terbaru; hari selesai digabung
@@ -59,6 +60,8 @@
       today: (lw.today && rw.today && rw.today.date > lw.today.date) || (!lw.today && rw.today) ? rw.today : lw.today,
       completed: [...new Set([...(lw.completed || []), ...(rw.completed || [])])].sort().slice(-400)
     });
+    // tantangan bulanan: gabungkan
+    out.challenges = Object.assign({}, r.challenges || {}, local.challenges || {});
     // lencana: gabungkan, simpan tanggal paling awal
     out.badges = Object.assign({}, r.badges || {});
     Object.entries(local.badges || {}).forEach(([k, d]) => { if (!out.badges[k] || d < out.badges[k]) out.badges[k] = d; });
@@ -77,7 +80,9 @@
     const nNewer = same ? (useRemote ? rn : ln) : (rn.profile ? rn : ln);
     out.nutrition = Object.assign({}, ln, {
       profile: nNewer.profile || ln.profile || rn.profile || null, budget: nNewer.budget || ln.budget || "hemat",
-      days, custom, deleted: [...ndead].slice(-3000), menu: ln.menu || null
+      days, custom, deleted: [...ndead].slice(-3000), menu: ln.menu || null,
+      body: (() => { const b = (ln.body || []).slice(); (rn.body || []).forEach(x => { if (!b.some(y => y.id === x.id)) b.push(x); });
+        return b.filter(x => !ndead.has(x.id)).sort((a, b2) => (a.date < b2.date ? -1 : a.date > b2.date ? 1 : 0)).slice(-1000); })()
     });
     // napas: sesi digabung
     const lb = local.breath || {}, rb = r.breath || {};
@@ -99,7 +104,7 @@
     return out;
   }
   C.merge = merge;
-  const sig = s => JSON.stringify([s.mastered, s.logs, s.settings, s.profile, s.assessmentDone, s.deletedLogs, s.workout, s.badges, s.nutrition && s.nutrition.days, s.nutrition && s.nutrition.profile, s.breath && s.breath.sessions, s.stretch && s.stretch.sessions]);
+  const sig = s => JSON.stringify([s.mastered, s.logs, s.settings, s.profile, s.assessmentDone, s.deletedLogs, s.workout, s.badges, s.nutrition && s.nutrition.days, s.nutrition && s.nutrition.profile, s.nutrition && s.nutrition.body, s.challenges, s.breath && s.breath.sessions, s.stretch && s.stretch.sessions]);
 
   /* ---------- kirim / ambil ---------- */
   let timer = null, pushing = false, again = false;
